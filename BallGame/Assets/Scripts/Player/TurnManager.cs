@@ -1,0 +1,546 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using TMPro;
+
+public class TurnManager : MonoBehaviour
+{
+    [Header("타일맵")]
+    [SerializeField] private Tilemap floorTilemap;
+    [SerializeField] private Tilemap wallTilemap;
+
+    [Header("캐릭터")]
+    [SerializeField] private GridUnit player;
+    [SerializeField]
+    private List<GridUnit> enemies =
+        new List<GridUnit>();
+
+    [Header("UI - 선택 사항")]
+    [SerializeField] private TMP_Text hpText;
+    [SerializeField] private TMP_Text turnText;
+    [SerializeField] private GameObject gameOverPanel;
+
+    [Header("아이템 시스템")]
+    [SerializeField] private Inventory inventory;
+
+    [SerializeField] private WorldItem worldItemPrefab;
+
+    public event System.Action<GridUnit> OnEnemyDefeated;
+
+    private bool isBusy;
+    private bool isReady;
+
+    public int TurnCount { get; private set; }
+
+    public bool CanAcceptInput =>
+        isReady &&
+        !isBusy &&
+        player != null &&
+        player.IsAlive;
+
+    private static readonly Vector3Int[] Directions =
+    {
+        Vector3Int.up,
+        Vector3Int.down,
+        Vector3Int.left,
+        Vector3Int.right
+    };
+
+    private void Start()
+    {
+        isReady = false;
+        isBusy = false;
+        TurnCount = 0;
+
+        if (floorTilemap == null ||
+            wallTilemap == null ||
+            player == null)
+        {
+            Debug.LogError(
+                "타일맵 또는 플레이어가 연결되지 않았습니다."
+            );
+
+            return;
+        }
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(false);
+        }
+
+        if (inventory == null)
+        {
+            inventory = player.GetComponent<Inventory>();
+        }
+
+        if (inventory == null)
+        {
+            Debug.LogError("Player에 Inventory가 없습니다.");
+            return;
+        }
+
+        player.Initialize(floorTilemap);
+
+        HashSet<Vector3Int> occupiedCells =
+            new HashSet<Vector3Int>();
+
+        if (!IsWalkable(player.CurrentCell))
+        {
+            Debug.LogError(
+                "플레이어가 이동 불가능한 타일에 있습니다."
+            );
+
+            return;
+        }
+
+        occupiedCells.Add(player.CurrentCell);
+
+        foreach (GridUnit enemy in enemies)
+        {
+            if (enemy == null)
+                continue;
+
+            enemy.Initialize(floorTilemap);
+
+            if (!IsWalkable(enemy.CurrentCell) ||
+                !occupiedCells.Add(enemy.CurrentCell))
+            {
+                Debug.LogError(
+                    $"{enemy.name}의 배치 위치가 잘못되었습니다."
+                );
+
+                return;
+            }
+        }
+
+        isReady = true;
+
+        RefreshUI();
+    }
+
+    public void TryPlayerAction(Vector3Int direction)
+    {
+        if (!CanAcceptInput)
+            return;
+
+        if (direction == Vector3Int.zero)
+        {
+            isBusy = true;
+
+            StartCoroutine(PlayerTurn(direction));
+
+            return;
+        }
+
+        if (direction.z != 0 ||
+            Mathf.Abs(direction.x) +
+            Mathf.Abs(direction.y) != 1)
+        {
+            return;
+        }
+
+        player.Face(direction);
+
+        Vector3Int targetCell =
+            player.CurrentCell + direction;
+
+        if (!IsWalkable(targetCell))
+            return;
+
+        isBusy = true;
+
+        StartCoroutine(PlayerTurn(direction));
+    }
+
+    private IEnumerator PlayerTurn(Vector3Int direction)
+    {
+        TurnCount++;
+
+        if (direction != Vector3Int.zero)
+        {
+            Vector3Int targetCell =
+                player.CurrentCell + direction;
+
+            GridUnit targetEnemy =
+                GetEnemyAt(targetCell);
+
+            if (targetEnemy != null)
+            {
+                yield return player.Attack(targetEnemy);
+
+                if (!targetEnemy.IsAlive)
+                {
+                    DropEnemyLoot(targetEnemy);
+
+                    OnEnemyDefeated?.Invoke(targetEnemy);
+                }
+            }
+            else
+            {
+                yield return player.MoveTo(targetCell);
+
+                PickupItems();
+            }
+        }
+        else
+        {
+            yield return null;
+        }
+
+        yield return FinishTurn();
+    }
+
+    private IEnumerator FinishTurn()
+    {
+        RefreshUI();
+
+        foreach (GridUnit enemy in enemies)
+        {
+            if (!player.IsAlive)
+                break;
+
+            if (enemy == null || !enemy.IsAlive)
+                continue;
+
+            yield return EnemyTurn(enemy);
+
+            RefreshUI();
+        }
+
+        if (!player.IsAlive)
+        {
+            GameOver();
+            yield break;
+        }
+
+        isBusy = false;
+
+        RefreshUI();
+
+        Debug.Log($"{TurnCount}턴 종료");
+    }
+
+    public bool SpawnWorldItem(
+        ItemData item,
+        int amount,
+        Vector3Int cell
+    )
+    {
+        if (item == null || amount <= 0)
+            return false;
+
+        if (worldItemPrefab == null)
+        {
+            Debug.LogError(
+                "WorldItem 프리팹이 연결되지 않았습니다."
+            );
+
+            return false;
+        }
+
+        Vector3 position =
+            floorTilemap.GetCellCenterWorld(cell);
+
+        WorldItem worldItem = Instantiate(
+            worldItemPrefab,
+            position,
+            Quaternion.identity
+        );
+
+        worldItem.Initialize(item, amount);
+
+        return true;
+    }
+
+    private void DropEnemyLoot(GridUnit enemy)
+    {
+        if (enemy.DropItem == null)
+            return;
+
+        if (enemy.DropChance <= 0f)
+            return;
+
+        if (enemy.DropChance >= 1f ||
+            Random.value < enemy.DropChance)
+        {
+            SpawnWorldItem(
+                enemy.DropItem,
+                enemy.DropAmount,
+                enemy.CurrentCell
+            );
+        }
+    }
+
+    private void PickupItems()
+    {
+        WorldItem.CollectAt(
+            floorTilemap,
+            player.CurrentCell,
+            inventory
+        );
+    }
+
+    public bool TryUseItem(int slotIndex)
+    {
+        if (!CanAcceptInput)
+            return false;
+
+        InventorySlot slot =
+            inventory.GetSlot(slotIndex);
+
+        if (slot == null || slot.IsEmpty)
+            return false;
+
+        ItemData item = slot.item;
+
+        if (item.itemType != ItemType.Consumable)
+            return false;
+
+        if (item.healAmount <= 0)
+            return false;
+
+        if (player.CurrentHP >= player.MaxHP)
+        {
+            Debug.Log("이미 체력이 가득 찼습니다.");
+            return false;
+        }
+
+        isBusy = true;
+
+        StartCoroutine(
+            UseItemTurn(slotIndex, item)
+        );
+
+        return true;
+    }
+
+    private IEnumerator UseItemTurn(
+        int slotIndex,
+        ItemData item
+    )
+    {
+        if (!inventory.RemoveItem(slotIndex, 1))
+        {
+            isBusy = false;
+            yield break;
+        }
+
+        TurnCount++;
+
+        player.Heal(item.healAmount);
+
+        Debug.Log(
+            $"{item.itemName} 사용: " +
+            $"체력 {item.healAmount} 회복 효과"
+        );
+
+        RefreshUI();
+
+        yield return new WaitForSeconds(0.1f);
+
+        yield return FinishTurn();
+    }
+
+    public bool TryDropItem(
+    int slotIndex,
+    int amount = 1
+)
+    {
+        if (!CanAcceptInput)
+            return false;
+
+        InventorySlot slot =
+            inventory.GetSlot(slotIndex);
+
+        if (slot == null ||
+            slot.IsEmpty ||
+            amount <= 0 ||
+            slot.amount < amount)
+        {
+            return false;
+        }
+
+        bool spawned = SpawnWorldItem(
+            slot.item,
+            amount,
+            player.CurrentCell
+        );
+
+        if (!spawned)
+            return false;
+
+        inventory.RemoveItem(
+            slotIndex,
+            amount
+        );
+
+        return true;
+    }
+
+    private IEnumerator EnemyTurn(GridUnit enemy)
+    {
+        Vector3Int enemyCell = enemy.CurrentCell;
+        Vector3Int playerCell = player.CurrentCell;
+
+        int distance = GetDistance(
+            enemyCell,
+            playerCell
+        );
+
+        if (distance == 1)
+        {
+            yield return enemy.Attack(player);
+
+            yield break;
+        }
+
+        if (distance > enemy.DetectionRange)
+        {
+            yield break;
+        }
+
+        Vector3Int direction = FindPathDirection(
+            enemyCell,
+            playerCell
+        );
+
+        if (direction == Vector3Int.zero)
+        {
+            yield break;
+        }
+
+        Vector3Int targetCell =
+            enemyCell + direction;
+
+        if (GetEnemyAt(targetCell) != null ||
+            targetCell == player.CurrentCell)
+        {
+            yield break;
+        }
+
+        if (IsWalkable(targetCell))
+        {
+            yield return enemy.MoveTo(targetCell);
+        }
+    }
+
+    public bool IsWalkable(Vector3Int cell)
+    {
+        if (!floorTilemap.HasTile(cell))
+            return false;
+
+        if (wallTilemap.HasTile(cell))
+            return false;
+
+        return true;
+    }
+
+    public GridUnit GetEnemyAt(Vector3Int cell)
+    {
+        foreach (GridUnit enemy in enemies)
+        {
+            if (enemy == null || !enemy.IsAlive)
+                continue;
+
+            if (enemy.CurrentCell == cell)
+            {
+                return enemy;
+            }
+        }
+
+        return null;
+    }
+
+    private int GetDistance(
+        Vector3Int a,
+        Vector3Int b
+    )
+    {
+        return Mathf.Abs(a.x - b.x) +
+               Mathf.Abs(a.y - b.y);
+    }
+
+    private Vector3Int FindPathDirection(
+        Vector3Int start,
+        Vector3Int goal
+    )
+    {
+        Queue<Vector3Int> queue =
+            new Queue<Vector3Int>();
+
+        Dictionary<Vector3Int, Vector3Int> firstSteps =
+            new Dictionary<Vector3Int, Vector3Int>();
+
+        queue.Enqueue(start);
+
+        firstSteps.Add(start, Vector3Int.zero);
+
+        while (queue.Count > 0)
+        {
+            Vector3Int current = queue.Dequeue();
+
+            foreach (Vector3Int direction in Directions)
+            {
+                Vector3Int next = current + direction;
+
+                if (firstSteps.ContainsKey(next))
+                    continue;
+
+                if (!IsWalkable(next))
+                    continue;
+
+                Vector3Int firstDirection =
+                    current == start
+                    ? direction
+                    : firstSteps[current];
+
+                if (next == goal)
+                {
+                    return firstDirection;
+                }
+
+                if (GetEnemyAt(next) != null)
+                    continue;
+
+                firstSteps.Add(
+                    next,
+                    firstDirection
+                );
+
+                queue.Enqueue(next);
+            }
+        }
+
+        return Vector3Int.zero;
+    }
+
+    public void RefreshUI()
+    {
+        if (hpText != null)
+        {
+            hpText.text =
+                $"HP : {player.CurrentHP}/{player.MaxHP}";
+        }
+
+        if (turnText != null)
+        {
+            turnText.text = $"TURN : {TurnCount}";
+        }
+    }
+
+    private void GameOver()
+    {
+        isReady = false;
+        isBusy = false;
+
+        RefreshUI();
+
+        Debug.Log("GAME OVER");
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+        }
+    }
+}

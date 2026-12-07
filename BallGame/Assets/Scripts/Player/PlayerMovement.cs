@@ -1,54 +1,86 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
-    //힘
-    [SerializeField] private float rollForce = 10f;
-    [SerializeField] private float moveSpeed = 8f;
-    [SerializeField] private float jumpForce = 5f;
+    [Header("시스템 연결")]
+    [SerializeField] private TurnManager turnManager;
 
-    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private InventoryUI inventoryUI;
 
-    private Rigidbody2D rb;
-
-    private float moveInput;
-
-    private bool isJump;
-
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
+    [Header("입력 설정")]
+    [SerializeField] private bool holdToMove = true;
 
     private void Update()
     {
-        moveInput = Input.GetAxisRaw("Horizontal");
+        if (turnManager == null)
+            return;
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (!turnManager.CanAcceptInput)
+            return;
+
+        // 인벤토리가 열려 있으면 이동 불가
+        if (inventoryUI != null &&
+            inventoryUI.IsOpen)
         {
-            isJump= true;
+            return;
+        }
+
+        Keyboard keyboard = Keyboard.current;
+
+        if (keyboard == null)
+            return;
+
+        // 인벤토리를 여는 프레임에도 이동 방지
+        if (keyboard.iKey.wasPressedThisFrame ||
+            keyboard.tabKey.wasPressedThisFrame ||
+            keyboard.escapeKey.wasPressedThisFrame)
+        {
+            return;
+        }
+
+        Vector3Int direction = Vector3Int.zero;
+
+        if (Pressed(keyboard.wKey) ||
+            Pressed(keyboard.upArrowKey))
+        {
+            direction = Vector3Int.up;
+        }
+        else if (Pressed(keyboard.sKey) ||
+                 Pressed(keyboard.downArrowKey))
+        {
+            direction = Vector3Int.down;
+        }
+        else if (Pressed(keyboard.aKey) ||
+                 Pressed(keyboard.leftArrowKey))
+        {
+            direction = Vector3Int.left;
+        }
+        else if (Pressed(keyboard.dKey) ||
+                 Pressed(keyboard.rightArrowKey))
+        {
+            direction = Vector3Int.right;
+        }
+        else if (keyboard.spaceKey.wasPressedThisFrame)
+        {
+            turnManager.TryPlayerAction(
+                Vector3Int.zero
+            );
+
+            return;
+        }
+
+        if (direction != Vector3Int.zero)
+        {
+            turnManager.TryPlayerAction(direction);
         }
     }
 
-    private void FixedUpdate()
+    private bool Pressed(KeyControl key)
     {
-        //좌우이동 및 회전
-        rb.AddForce(Vector2.right * (moveInput * moveSpeed), ForceMode2D.Force);
-        rb.AddTorque(-moveInput * rollForce, ForceMode2D.Force);
-
-        if (isJump)
-        {
-            isJump = false;
-
-            bool isGrounded = Physics2D.Raycast(
-                rb.position, Vector2.down, 0.92f, groundLayer
-            ).collider != null;
-
-            if (isGrounded && rb.linearVelocityY <= 0.1f)
-            {
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            }
-        }
+        return holdToMove
+            ? key.isPressed
+            : key.wasPressedThisFrame;
     }
 }
