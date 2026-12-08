@@ -213,4 +213,18 @@ public class GridUnit : MonoBehaviour
             maxHP
         );
     }
+
+    public void SetVisible(bool visible)
+    {
+        if (spriteRenderer == null)
+        {
+            spriteRenderer =
+                GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.enabled = visible;
+        }
+    }
 }

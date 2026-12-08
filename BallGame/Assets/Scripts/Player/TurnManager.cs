@@ -33,7 +33,14 @@ public class TurnManager : MonoBehaviour
     [Header("데이터 저장 시스템")]
     [SerializeField] private ProgressManager progressManager;
 
+    [Header("시야 시스템")]
+    [SerializeField] private FogOfWar fogOfWar;
+
     public event System.Action<GridUnit> OnEnemyDefeated;
+
+    private readonly Dictionary<GridUnit, Vector3Int>
+    lastSeenPlayerCells =
+        new Dictionary<GridUnit, Vector3Int>();
 
     private bool isBusy;
     private bool isReady;
@@ -178,6 +185,16 @@ public class TurnManager : MonoBehaviour
             );
         }
 
+        if (fogOfWar != null)
+        {
+            fogOfWar.Initialize(
+                floorTilemap,
+                wallTilemap,
+                player,
+                enemies
+            );
+        }
+
         isReady = true;
 
         RefreshUI();
@@ -276,6 +293,11 @@ public class TurnManager : MonoBehaviour
     {
         RefreshUI();
 
+        if (fogOfWar != null)
+        {
+            fogOfWar.RefreshVision();
+        }
+
         foreach (GridUnit enemy in enemies)
         {
             if (!player.IsAlive)
@@ -285,6 +307,11 @@ public class TurnManager : MonoBehaviour
                 continue;
 
             yield return EnemyTurn(enemy);
+
+            if (fogOfWar != null)
+            {
+                fogOfWar.RefreshVision();
+            }
 
             RefreshUI();
         }
@@ -473,48 +500,82 @@ public class TurnManager : MonoBehaviour
 
     private IEnumerator EnemyTurn(GridUnit enemy)
     {
-        Vector3Int enemyCell = enemy.CurrentCell;
-        Vector3Int playerCell = player.CurrentCell;
+        Vector3Int enemyCell =
+            enemy.CurrentCell;
 
-        int distance = GetDistance(
+        Vector3Int playerCell =
+            player.CurrentCell;
+
+        int distance = GridSight.Distance(
             enemyCell,
             playerCell
         );
 
-        if (distance == 1)
-        {
-            yield return enemy.Attack(player);
+        bool canSeePlayer = GridSight.CanSee(
+            enemyCell,
+            playerCell,
+            enemy.DetectionRange,
+            floorTilemap,
+            wallTilemap
+        );
 
-            yield break;
+        Vector3Int targetCell;
+
+        if (canSeePlayer)
+        {
+            lastSeenPlayerCells[enemy] = playerCell;
+
+            if (distance == 1)
+            {
+                yield return enemy.Attack(player);
+                yield break;
+            }
+
+            targetCell = playerCell;
         }
-
-        if (distance > enemy.DetectionRange)
+        else
         {
-            yield break;
+            if (!lastSeenPlayerCells.TryGetValue(
+                enemy,
+                out targetCell))
+            {
+                yield break;
+            }
+
+            if (enemyCell == targetCell)
+            {
+                lastSeenPlayerCells.Remove(enemy);
+
+                yield break;
+            }
         }
 
         Vector3Int direction = FindPathDirection(
             enemyCell,
-            playerCell
+            targetCell
         );
 
         if (direction == Vector3Int.zero)
-        {
             yield break;
-        }
 
-        Vector3Int targetCell =
+        Vector3Int nextCell =
             enemyCell + direction;
 
-        if (GetEnemyAt(targetCell) != null ||
-            targetCell == player.CurrentCell)
-        {
+        if (GetEnemyAt(nextCell) != null)
             yield break;
+
+        if (nextCell == player.CurrentCell)
+            yield break;
+
+        if (IsWalkable(nextCell))
+        {
+            yield return enemy.MoveTo(nextCell);
         }
 
-        if (IsWalkable(targetCell))
+        if (!canSeePlayer &&
+            enemy.CurrentCell == targetCell)
         {
-            yield return enemy.MoveTo(targetCell);
+            lastSeenPlayerCells.Remove(enemy);
         }
     }
 

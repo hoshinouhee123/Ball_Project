@@ -107,4 +107,34 @@ public class WorldItem : MonoBehaviour
             }
         }
     }
+
+    public static void RefreshVisibility(
+    Tilemap floor,
+    System.Func<Vector3Int, bool> isVisible
+)
+    {
+        foreach (WorldItem worldItem in activeItems)
+        {
+            if (worldItem == null ||
+                !worldItem.isActiveAndEnabled)
+            {
+                continue;
+            }
+
+            Vector3Int cell =
+                floor.WorldToCell(
+                    worldItem.transform.position
+                );
+
+            cell.z = 0;
+
+            bool visible = isVisible(cell);
+
+            if (worldItem.spriteRenderer != null)
+            {
+                worldItem.spriteRenderer.enabled =
+                    visible;
+            }
+        }
+    }
 }
