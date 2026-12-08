@@ -229,9 +229,13 @@ public class ProgressUI : MonoBehaviour
     }
 
     private void HandleAchievementUnlocked(
-        ObjectiveData data
-    )
+    ObjectiveData data
+)
     {
+        AudioManager.Instance?.PlaySfx(
+            GameSfx.Achievement
+        );
+
         ShowMessage(
             $"업적 달성!\n{data.objectiveName}"
         );

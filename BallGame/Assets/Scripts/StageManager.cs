@@ -231,7 +231,6 @@ public class StageManager : MonoBehaviour
             objectiveText.text = objective;
         }
 
-        // 탈출구에 도달했을 때만 안내
         if (exitHintText != null)
         {
             if (player.CurrentCell != exitCell)
@@ -250,7 +249,6 @@ public class StageManager : MonoBehaviour
         }
     }
 
-    // 스테이지 클리어
     private void ClearStage()
     {
         IsCleared = true;
@@ -279,7 +277,17 @@ public class StageManager : MonoBehaviour
             objectiveText.text = "MISSION COMPLETE";
         }
 
-        clearPanel.SetActive(true);
+        ResultPanelEffect effect =
+    clearPanel.GetComponent<ResultPanelEffect>();
+
+        if (effect != null)
+        {
+            effect.Show();
+        }
+        else
+        {
+            clearPanel.SetActive(true);
+        }
 
         Debug.Log("STAGE CLEAR");
     }

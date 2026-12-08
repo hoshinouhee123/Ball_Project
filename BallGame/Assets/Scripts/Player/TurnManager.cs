@@ -450,6 +450,10 @@ public class TurnManager : MonoBehaviour
 
         player.Heal(item.healAmount);
 
+        AudioManager.Instance?.PlaySfx(
+            GameSfx.ItemUse
+        );
+
         Debug.Log(
             $"{item.itemName} 사용: " +
             $"체력 {item.healAmount} 회복 효과"
@@ -694,7 +698,17 @@ public class TurnManager : MonoBehaviour
 
         if (gameOverPanel != null)
         {
-            gameOverPanel.SetActive(true);
+            ResultPanelEffect effect =
+                gameOverPanel.GetComponent<ResultPanelEffect>();
+
+            if (effect != null)
+            {
+                effect.Show();
+            }
+            else
+            {
+                gameOverPanel.SetActive(true);
+            }
         }
     }
 

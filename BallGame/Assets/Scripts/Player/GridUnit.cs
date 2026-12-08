@@ -93,6 +93,13 @@ public class GridUnit : MonoBehaviour
 
         Face(direction);
 
+        if (spriteRenderer == null || spriteRenderer.enabled)
+        {
+            AudioManager.Instance?.PlaySfx(
+                GameSfx.Move
+            );
+        }
+
         Vector3 targetPosition =
             floorTilemap.GetCellCenterWorld(targetCell);
 
@@ -112,6 +119,13 @@ public class GridUnit : MonoBehaviour
             yield break;
 
         Face(target.CurrentCell - CurrentCell);
+
+        if (spriteRenderer == null || spriteRenderer.enabled)
+        {
+            AudioManager.Instance?.PlaySfx(
+                GameSfx.Attack
+            );
+        }
 
         Vector3 originalPosition = transform.position;
 
@@ -139,13 +153,23 @@ public class GridUnit : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (!IsAlive)
+        if (!IsAlive || damage <= 0)
             return;
 
         CurrentHP = Mathf.Max(
             0,
-            CurrentHP - Mathf.Max(0, damage)
+            CurrentHP - damage
         );
+
+        if (spriteRenderer == null ||
+            spriteRenderer.enabled)
+        {
+            AudioManager.Instance?.PlaySfx(
+                CurrentHP <= 0
+                    ? GameSfx.Death
+                    : GameSfx.Hit
+            );
+        }
 
         Debug.Log(
             $"{gameObject.name} : {damage} ÇÇÇØ " +

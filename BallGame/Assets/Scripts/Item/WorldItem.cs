@@ -62,6 +62,13 @@ public class WorldItem : MonoBehaviour
             amount
         );
 
+        if (added > 0)
+        {
+            AudioManager.Instance?.PlaySfx(
+                GameSfx.ItemPickup
+            );
+        }
+
         amount -= added;
 
         if (amount <= 0)
