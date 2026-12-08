@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using DG.Tweening;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class WorldItem : MonoBehaviour
@@ -15,6 +16,8 @@ public class WorldItem : MonoBehaviour
 
     private static readonly List<WorldItem> activeItems =
         new List<WorldItem>();
+
+    private Tween spawnTween;
 
     private void Awake()
     {
@@ -36,9 +39,26 @@ public class WorldItem : MonoBehaviour
     public void Initialize(ItemData item, int count)
     {
         itemData = item;
-        amount = Mathf.Max(1, count);
+        amount = count;
 
         RefreshVisual();
+
+        PlaySpawnEffect();
+    }
+
+    private void PlaySpawnEffect()
+    {
+        spawnTween?.Kill();
+
+        Vector3 originalScale = transform.localScale;
+
+        transform.localScale =
+            originalScale * 0.1f;
+
+        spawnTween = transform
+            .DOScale(originalScale, 0.25f)
+            .SetEase(Ease.OutBack)
+            .SetLink(gameObject);
     }
 
     private void RefreshVisual()
@@ -67,6 +87,9 @@ public class WorldItem : MonoBehaviour
             AudioManager.Instance?.PlaySfx(
                 GameSfx.ItemPickup
             );
+
+            PlayPickupEffect(inventory.transform);
+
         }
 
         amount -= added;
@@ -143,5 +166,73 @@ public class WorldItem : MonoBehaviour
                     visible;
             }
         }
+    }
+
+    private void PlayPickupEffect(Transform target)
+    {
+        if (spriteRenderer == null ||
+            spriteRenderer.sprite == null ||
+            target == null)
+        {
+            return;
+        }
+
+        GameObject effect =
+            new GameObject("ItemPickupEffect");
+
+        effect.transform.position =
+            transform.position;
+
+        effect.transform.localScale =
+            transform.lossyScale;
+
+        SpriteRenderer effectRenderer =
+            effect.AddComponent<SpriteRenderer>();
+
+        effectRenderer.sprite =
+            spriteRenderer.sprite;
+
+        effectRenderer.color =
+            spriteRenderer.color;
+
+        effectRenderer.sortingLayerID =
+            spriteRenderer.sortingLayerID;
+
+        effectRenderer.sortingOrder = 25;
+
+        Vector3 targetPosition =
+            target.position + Vector3.up * 0.45f;
+
+        Sequence sequence = DOTween.Sequence();
+
+        sequence.SetLink(effect);
+
+        // 플레이어 쪽으로 이동
+        sequence.Append(
+            effect.transform.DOMove(
+                targetPosition,
+                0.22f
+            ).SetEase(Ease.InQuad)
+        );
+
+        // 크기가 작아지면서 흡수
+        sequence.Join(
+            effect.transform.DOScale(
+                Vector3.zero,
+                0.22f
+            ).SetEase(Ease.InBack)
+        );
+
+        sequence.Join(
+            effectRenderer.DOFade(
+                0f,
+                0.22f
+            )
+        );
+
+        sequence.OnComplete(() =>
+        {
+            Destroy(effect);
+        });
     }
 }

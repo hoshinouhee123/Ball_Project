@@ -1828,6 +1828,7 @@ GameObject:
   - component: {fileID: 1050636339}
   - component: {fileID: 1050636338}
   - component: {fileID: 1050636341}
+  - component: {fileID: 1050636342}
   m_Layer: 5
   m_Name: Button_Start
   m_TagString: Untagged
@@ -2009,6 +2010,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f57283dc7e4ae4b479397c90e624bd9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuBGMTrigger
+--- !u!114 &1050636342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050636336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba3afc1e53bf7144b091e16dffa1c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  clickSound: {fileID: 8300000, guid: 5a3186643143ea94aba4cd015953ff38, type: 3}
 --- !u!1 &1060446629
 GameObject:
   m_ObjectHideFlags: 0
@@ -2517,10 +2531,6 @@ PrefabInstance:
     - target: {fileID: 1880071962029720696, guid: a446c5ebb0b4f3941b4c58bfe7f3d39f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265197370474631752, guid: a446c5ebb0b4f3941b4c58bfe7f3d39f, type: 3}
-      propertyPath: m_Volume
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7642136516090634893, guid: a446c5ebb0b4f3941b4c58bfe7f3d39f, type: 3}
       propertyPath: m_Name
@@ -3661,6 +3671,7 @@ GameObject:
   - component: {fileID: 1747965681}
   - component: {fileID: 1747965680}
   - component: {fileID: 1747965679}
+  - component: {fileID: 1747965682}
   m_Layer: 5
   m_Name: Button_White_Newgame
   m_TagString: Untagged
@@ -3782,6 +3793,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1747965677}
   m_CullTransparentMesh: 1
+--- !u!114 &1747965682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747965677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba3afc1e53bf7144b091e16dffa1c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  clickSound: {fileID: 8300000, guid: 5a3186643143ea94aba4cd015953ff38, type: 3}
 --- !u!1 &1756519204
 GameObject:
   m_ObjectHideFlags: 0
@@ -4006,6 +4030,7 @@ GameObject:
   - component: {fileID: 1862707789}
   - component: {fileID: 1862707788}
   - component: {fileID: 1862707787}
+  - component: {fileID: 1862707790}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -4127,6 +4152,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1862707785}
   m_CullTransparentMesh: 1
+--- !u!114 &1862707790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862707785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba3afc1e53bf7144b091e16dffa1c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  clickSound: {fileID: 8300000, guid: 5a3186643143ea94aba4cd015953ff38, type: 3}
 --- !u!1 &1883967528
 GameObject:
   m_ObjectHideFlags: 0
@@ -4139,6 +4177,7 @@ GameObject:
   - component: {fileID: 1883967532}
   - component: {fileID: 1883967531}
   - component: {fileID: 1883967530}
+  - component: {fileID: 1883967533}
   m_Layer: 5
   m_Name: Button_White_Continue
   m_TagString: Untagged
@@ -4260,6 +4299,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883967528}
   m_CullTransparentMesh: 1
+--- !u!114 &1883967533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883967528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba3afc1e53bf7144b091e16dffa1c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  clickSound: {fileID: 8300000, guid: 5a3186643143ea94aba4cd015953ff38, type: 3}
 --- !u!1 &1889944651
 GameObject:
   m_ObjectHideFlags: 0
@@ -4272,6 +4324,7 @@ GameObject:
   - component: {fileID: 1889944655}
   - component: {fileID: 1889944654}
   - component: {fileID: 1889944653}
+  - component: {fileID: 1889944656}
   m_Layer: 5
   m_Name: Button_White_Setting
   m_TagString: Untagged
@@ -4393,6 +4446,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1889944651}
   m_CullTransparentMesh: 1
+--- !u!114 &1889944656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889944651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba3afc1e53bf7144b091e16dffa1c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  clickSound: {fileID: 8300000, guid: 5a3186643143ea94aba4cd015953ff38, type: 3}
 --- !u!1 &1933278665
 GameObject:
   m_ObjectHideFlags: 0

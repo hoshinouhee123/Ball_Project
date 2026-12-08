@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
+using DG.Tweening;
 
 public class ProgressUI : MonoBehaviour
 {
@@ -33,6 +34,12 @@ public class ProgressUI : MonoBehaviour
     [Header("추가 UI - 선택 사항")]
     [SerializeField] private TMP_Text summaryText;
     [SerializeField] private TMP_Text notificationText;
+
+    [Header("알림 연출")]
+    [SerializeField] private float notificationSlideDistance = 600f;
+
+    private Vector2 notificationOrigin;
+    private Sequence notificationTween;
 
     private readonly List<ObjectiveSlotUI> slots =
         new List<ObjectiveSlotUI>();
@@ -76,6 +83,9 @@ public class ProgressUI : MonoBehaviour
 
         if (notificationText != null)
         {
+            notificationOrigin =
+        notificationText.rectTransform.anchoredPosition;
+
             notificationText.gameObject.SetActive(false);
         }
 
@@ -84,6 +94,8 @@ public class ProgressUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        notificationTween?.Kill();
+
         if (manager != null)
         {
             manager.OnChanged -= Refresh;
@@ -259,17 +271,51 @@ public class ProgressUI : MonoBehaviour
         );
     }
 
-    private IEnumerator NotificationRoutine(
-        string message
-    )
+    private IEnumerator NotificationRoutine(string message)
     {
+        notificationTween?.Kill();
+
+        RectTransform rect =
+            notificationText.rectTransform;
+
         notificationText.text = message;
+
+        rect.anchoredPosition =
+            notificationOrigin +
+            Vector2.right * notificationSlideDistance;
 
         notificationText.gameObject.SetActive(true);
 
-        yield return new WaitForSecondsRealtime(3f);
+        notificationTween = DOTween.Sequence()
+            .SetUpdate(true);
+
+        // 빠른 등장
+        notificationTween.Append(
+            rect.DOAnchorPos(
+                notificationOrigin,
+                0.25f
+            ).SetEase(Ease.OutExpo)
+        );
+
+        // 알림 유지
+        notificationTween.AppendInterval(2.5f);
+
+        // 퇴장
+        notificationTween.Append(
+            rect.DOAnchorPos(
+                notificationOrigin +
+                Vector2.right * notificationSlideDistance,
+                0.2f
+            ).SetEase(Ease.InCubic)
+        );
+
+        yield return notificationTween.WaitForCompletion();
+
+        notificationTween = null;
 
         notificationText.gameObject.SetActive(false);
+
+        rect.anchoredPosition = notificationOrigin;
 
         notificationRoutine = null;
     }

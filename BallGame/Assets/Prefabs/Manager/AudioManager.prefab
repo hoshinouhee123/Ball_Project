@@ -310,8 +310,8 @@ MonoBehaviour:
   mainMenuScene: MainMenuScene
   mainMenuBGM: {fileID: 8300000, guid: fef5552c43312be458f85b5f4f5b4c4d, type: 3}
   stageBGM: {fileID: 0}
-  moveSFX: {fileID: 0}
-  attackSFX: {fileID: 0}
+  moveSFX: {fileID: 8300000, guid: 3f4a53901a398764e87ac448081dc4d8, type: 3}
+  attackSFX: {fileID: 8300000, guid: 1560755390f24be42a4cd2ad5d49a220, type: 3}
   hitSFX: {fileID: 0}
   deathSFX: {fileID: 0}
   itemPickupSFX: {fileID: 0}
@@ -319,4 +319,4 @@ MonoBehaviour:
   buttonClickSFX: {fileID: 0}
   achievementSFX: {fileID: 0}
   transitionSFX: {fileID: 0}
-  impactSFX: {fileID: 0}
+  impactSFX: {fileID: 8300000, guid: 82fa88bde3c05f14aa8494f40bce5593, type: 3}

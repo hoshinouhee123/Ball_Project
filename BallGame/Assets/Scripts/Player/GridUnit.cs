@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using DG.Tweening;
 
 public class GridUnit : MonoBehaviour
 {
@@ -21,6 +22,9 @@ public class GridUnit : MonoBehaviour
 
     [Header("아이템 드롭")]
     [SerializeField] private ItemData dropItem;
+
+    [Header("전투 연출")]
+    [SerializeField] private CombatEffects combatEffects;
 
     [SerializeField, Range(0f, 1f)]
     private float dropChance = 1f;
@@ -54,6 +58,11 @@ public class GridUnit : MonoBehaviour
         {
             spriteRenderer =
                 GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (combatEffects == null)
+        {
+            combatEffects = GetComponent<CombatEffects>();
         }
 
         CurrentCell =
@@ -115,40 +124,85 @@ public class GridUnit : MonoBehaviour
 
     public IEnumerator Attack(GridUnit target)
     {
-        if (target == null || !target.IsAlive)
+        if (!IsAlive ||
+            target == null ||
+            !target.IsAlive)
+        {
             yield break;
+        }
 
-        Face(target.CurrentCell - CurrentCell);
+        Vector3Int direction =
+            target.CurrentCell - CurrentCell;
 
-        if (spriteRenderer == null || spriteRenderer.enabled)
+        Face(direction);
+
+        Vector3 origin = transform.position;
+
+        Vector3 targetPosition =
+            target.transform.position;
+
+        targetPosition.z = origin.z;
+
+        // 상대 위치까지 거리의 40%만큼 돌진
+        Vector3 attackPosition = Vector3.Lerp(
+            origin,
+            targetPosition,
+            0.4f
+        );
+
+        bool visible =
+            spriteRenderer == null ||
+            spriteRenderer.enabled;
+
+        if (visible)
         {
             AudioManager.Instance?.PlaySfx(
                 GameSfx.Attack
             );
         }
 
-        Vector3 originalPosition = transform.position;
+        float forwardDuration =
+            Mathf.Max(0.01f, attackDuration * 0.35f);
 
-        Vector3 enemyPosition = target.transform.position;
-        enemyPosition.z = originalPosition.z;
+        float returnDuration =
+            Mathf.Max(0.01f, attackDuration * 0.65f);
 
-        Vector3 attackPosition = Vector3.Lerp(
-            originalPosition,
-            enemyPosition,
-            0.35f
-        );
-
-        yield return SlideTo(
+        // 공격 방향으로 빠르게 돌진
+        yield return transform.DOMove(
             attackPosition,
-            attackDuration * 0.5f
-        );
+            forwardDuration
+        )
+        .SetEase(Ease.InQuad)
+        .SetLink(gameObject)
+        .WaitForCompletion();
 
-        target.TakeDamage(attackPower);
+        // 실제 피해 적용
+        if (target.IsAlive)
+        {
+            target.TakeDamage(attackPower);
+        }
 
-        yield return SlideTo(
-            originalPosition,
-            attackDuration * 0.5f
-        );
+        // 충격을 느낄 수 있도록 짧게 정지
+        yield return new WaitForSeconds(0.035f);
+
+        // 원래 위치로 복귀
+        yield return transform.DOMove(
+            origin,
+            returnDuration
+        )
+        .SetEase(Ease.OutCubic)
+        .SetLink(gameObject)
+        .WaitForCompletion();
+
+        transform.position = origin;
+
+        // 피격 및 사망 연출 완료 대기
+        if (target != null &&
+            target.combatEffects != null)
+        {
+            yield return target.combatEffects
+                .WaitForFeedback();
+        }
     }
 
     public void TakeDamage(int damage)
@@ -156,29 +210,53 @@ public class GridUnit : MonoBehaviour
         if (!IsAlive || damage <= 0)
             return;
 
+        int previousHP = CurrentHP;
+
         CurrentHP = Mathf.Max(
             0,
             CurrentHP - damage
         );
 
-        if (spriteRenderer == null ||
-            spriteRenderer.enabled)
-        {
-            AudioManager.Instance?.PlaySfx(
-                CurrentHP <= 0
-                    ? GameSfx.Death
-                    : GameSfx.Hit
-            );
-        }
+        int actualDamage = previousHP - CurrentHP;
+
+        bool lethal = CurrentHP <= 0;
 
         Debug.Log(
-            $"{gameObject.name} : {damage} 피해 " +
+            $"{gameObject.name} : {actualDamage} 피해 " +
             $"(HP {CurrentHP}/{maxHP})"
         );
 
-        if (CurrentHP <= 0)
+        if (combatEffects != null)
         {
-            Die();
+            combatEffects.PlayDamage(
+                actualDamage,
+                lethal,
+                () =>
+                {
+                    if (lethal)
+                    {
+                        Die();
+                    }
+                }
+            );
+        }
+        else
+        {
+            // 연출 컴포넌트가 없는 경우 기존 처리
+            if (spriteRenderer == null ||
+                spriteRenderer.enabled)
+            {
+                AudioManager.Instance?.PlaySfx(
+                    lethal
+                        ? GameSfx.Death
+                        : GameSfx.Hit
+                );
+            }
+
+            if (lethal)
+            {
+                Die();
+            }
         }
     }
 
