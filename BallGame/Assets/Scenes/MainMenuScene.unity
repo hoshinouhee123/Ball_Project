@@ -436,7 +436,7 @@ MonoBehaviour:
   transitionPanel: {fileID: 230740167}
   wipeMask: {fileID: 399781673}
   finalImage: {fileID: 1756519205}
-  duration: 0.8
+  duration: 1
   ease: 19
 --- !u!1 &266319417
 GameObject:

@@ -309,12 +309,12 @@ MonoBehaviour:
   sfxSource: {fileID: 5458829204095584817}
   mainMenuScene: MainMenuScene
   mainMenuBGM: {fileID: 8300000, guid: fef5552c43312be458f85b5f4f5b4c4d, type: 3}
-  stageBGM: {fileID: 0}
+  stageBGM: {fileID: 8300000, guid: dcf900e5bada6bc428176972768ef7f8, type: 3}
   moveSFX: {fileID: 8300000, guid: 3f4a53901a398764e87ac448081dc4d8, type: 3}
   attackSFX: {fileID: 8300000, guid: 1560755390f24be42a4cd2ad5d49a220, type: 3}
   hitSFX: {fileID: 0}
   deathSFX: {fileID: 0}
-  itemPickupSFX: {fileID: 0}
+  itemPickupSFX: {fileID: 8300000, guid: 4d8d1960642b01c44b68b1905c3741a6, type: 3}
   itemUseSFX: {fileID: 0}
   buttonClickSFX: {fileID: 0}
   achievementSFX: {fileID: 0}
