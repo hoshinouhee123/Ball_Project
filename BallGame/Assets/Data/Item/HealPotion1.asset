@@ -18,3 +18,4 @@ MonoBehaviour:
   itemType: 0
   maxStack: 99
   healAmount: 30
+  itemID: small_potion

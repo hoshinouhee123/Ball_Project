@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
 
 public class SceneNavigation : MonoBehaviour
 {
@@ -16,36 +18,86 @@ public class SceneNavigation : MonoBehaviour
     [Header("시스템 연결")]
     [SerializeField] private TurnManager turnManager;
 
+    [Header("메인 메뉴 UI")]
+    [SerializeField] private Button continueButton;
+    [SerializeField] private TMP_Text saveStatusText;
+
+    private bool isLoading;
+
+    private void Start()
+    {
+        RefreshContinueButton();
+    }
+
+    public void RefreshContinueButton()
+    {
+        if (continueButton != null)
+        {
+            continueButton.interactable =
+                SaveSystem.HasSave;
+        }
+    }
+
     public void StartGame()
     {
-        if (!CanLoadScene(firstStageScene))
+        if (isLoading ||
+            !CanLoadScene(firstStageScene))
+        {
             return;
+        }
 
         RunData.Reset();
 
         LoadScene(firstStageScene);
     }
 
+    public void ContinueGame()
+    {
+        if (isLoading)
+            return;
+
+        if (!RunData.LoadFromDisk())
+        {
+            ShowStatus(
+                "저장 데이터를 불러올 수 없습니다."
+            );
+
+            return;
+        }
+
+        string savedScene = RunData.SavedScene;
+
+        if (!CanLoadScene(savedScene))
+            return;
+
+        LoadScene(savedScene);
+    }
+
     public void RestartStage()
     {
+        if (isLoading)
+            return;
+
         string currentScene =
             SceneManager.GetActiveScene().name;
 
         if (!CanLoadScene(currentScene))
             return;
 
-
         LoadScene(currentScene);
     }
 
     public void NextStage()
     {
-        if (!CanLoadScene(nextStageScene))
+        if (isLoading ||
+            !CanLoadScene(nextStageScene))
+        {
             return;
+        }
 
         if (turnManager == null)
         {
-            Debug.LogError(
+            ShowStatus(
                 "TurnManager가 연결되지 않았습니다."
             );
 
@@ -55,8 +107,8 @@ public class SceneNavigation : MonoBehaviour
         if (!turnManager.SaveForNextStage(
             nextStageScene))
         {
-            Debug.LogWarning(
-                "다음 스테이지로 이동할 수 없습니다."
+            ShowStatus(
+                "저장 실패 또는 클리어 조건 미충족"
             );
 
             return;
@@ -67,8 +119,38 @@ public class SceneNavigation : MonoBehaviour
 
     public void MainMenu()
     {
-        if (!CanLoadScene(mainMenuScene))
+        if (isLoading ||
+            !CanLoadScene(mainMenuScene))
+        {
             return;
+        }
+
+        RunData.Reset();
+
+        LoadScene(mainMenuScene);
+    }
+    public void FinishGame()
+    {
+        if (isLoading ||
+            !CanLoadScene(mainMenuScene))
+        {
+            return;
+        }
+
+        if (turnManager == null ||
+            !turnManager.IsStageCleared)
+        {
+            return;
+        }
+
+        if (!SaveSystem.DeleteSave())
+        {
+            ShowStatus(
+                "저장 파일 삭제에 실패했습니다."
+            );
+
+            return;
+        }
 
         RunData.Reset();
 
@@ -84,7 +166,7 @@ public class SceneNavigation : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(sceneName))
         {
-            Debug.LogWarning(
+            ShowStatus(
                 "씬 이름이 설정되지 않았습니다."
             );
 
@@ -94,8 +176,8 @@ public class SceneNavigation : MonoBehaviour
         if (!Application.CanStreamedLevelBeLoaded(
             sceneName))
         {
-            Debug.LogError(
-                $"씬을 불러올 수 없습니다: {sceneName}"
+            ShowStatus(
+                $"존재하지 않는 씬: {sceneName}"
             );
 
             return false;
@@ -106,8 +188,20 @@ public class SceneNavigation : MonoBehaviour
 
     private void LoadScene(string sceneName)
     {
+        isLoading = true;
+
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(sceneName);
+    }
+
+    private void ShowStatus(string message)
+    {
+        if (saveStatusText != null)
+        {
+            saveStatusText.text = message;
+        }
+
+        Debug.LogWarning(message);
     }
 }

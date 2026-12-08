@@ -29,4 +29,7 @@ public class ItemData : ScriptableObject
     [Header("소비 아이템 효과")]
     [Min(0)]
     public int healAmount = 0;
+
+    [Header("저장용 고유 ID")]
+    public string itemID;
 }

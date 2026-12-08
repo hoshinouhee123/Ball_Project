@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b9b581f5c8bd1a438dec70ec7da8b3b, type: 3}
+  m_Name: SaveCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SaveCatalog
+  items:
+  - {fileID: 11400000, guid: 20061f00db0e2cd468e075cbb2935b5c, type: 2}
+  - {fileID: 11400000, guid: 1a99be5aa8239e043aadf94515cc2f20, type: 2}
+  objectives:
+  - {fileID: 11400000, guid: 968710b886b42134d9074cad3b6dc27d, type: 2}
+  - {fileID: 11400000, guid: f1dfc0d078b260041bd18e32d1124da4, type: 2}

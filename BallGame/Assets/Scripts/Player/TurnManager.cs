@@ -58,6 +58,10 @@ public class TurnManager : MonoBehaviour
 
     public int TurnCount { get; private set; }
 
+    public bool IsStageCleared =>
+    stageManager != null &&
+    stageManager.IsCleared;
+
     public bool CanAcceptInput =>
         isReady &&
         !isBusy &&
@@ -177,6 +181,23 @@ public class TurnManager : MonoBehaviour
         isReady = true;
 
         RefreshUI();
+
+        if (!RunData.HasData)
+        {
+            bool saved = RunData.Save(
+                currentScene,
+                player,
+                inventory,
+                progressManager
+            );
+
+            if (!saved)
+            {
+                Debug.LogError(
+                    "초기 체크포인트 저장 실패"
+                );
+            }
+        }
     }
 
     public void TryPlayerAction(Vector3Int direction)
@@ -632,13 +653,11 @@ public class TurnManager : MonoBehaviour
             return false;
         }
 
-        RunData.Save(
+        return RunData.Save(
             nextScene,
             player,
             inventory,
             progressManager
         );
-
-        return true;
     }
 }
