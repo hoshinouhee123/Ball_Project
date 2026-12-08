@@ -12,6 +12,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("입력 설정")]
     [SerializeField] private bool holdToMove = true;
 
+    [SerializeField] private ProgressUI progressUI;
+
     private void Update()
     {
         if (turnManager == null)
@@ -20,9 +22,13 @@ public class PlayerMovement : MonoBehaviour
         if (!turnManager.CanAcceptInput)
             return;
 
-        // 인벤토리가 열려 있으면 이동 불가
         if (inventoryUI != null &&
             inventoryUI.IsOpen)
+        {
+            return;
+        }
+
+        if (progressUI != null && progressUI.IsOpen)
         {
             return;
         }
@@ -32,10 +38,11 @@ public class PlayerMovement : MonoBehaviour
         if (keyboard == null)
             return;
 
-        // 인벤토리를 여는 프레임에도 이동 방지
         if (keyboard.iKey.wasPressedThisFrame ||
-            keyboard.tabKey.wasPressedThisFrame ||
-            keyboard.escapeKey.wasPressedThisFrame)
+    keyboard.tabKey.wasPressedThisFrame ||
+    keyboard.qKey.wasPressedThisFrame ||
+    keyboard.jKey.wasPressedThisFrame ||
+    keyboard.escapeKey.wasPressedThisFrame)
         {
             return;
         }

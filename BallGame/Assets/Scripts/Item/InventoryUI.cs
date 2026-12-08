@@ -26,6 +26,8 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Button dropButton;
     [SerializeField] private Button closeButton;
 
+    [SerializeField] private ProgressUI progressUI;
+
     private InventorySlotUI[] slotUIs;
 
     private int selectedIndex = -1;
@@ -109,6 +111,9 @@ public class InventoryUI : MonoBehaviour
     public void Open()
     {
         if (!turnManager.CanAcceptInput)
+            return;
+
+        if (progressUI != null && progressUI.IsOpen)
             return;
 
         inventoryPanel.SetActive(true);
