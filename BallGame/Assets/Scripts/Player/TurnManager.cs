@@ -36,11 +36,16 @@ public class TurnManager : MonoBehaviour
     [Header("시야 시스템")]
     [SerializeField] private FogOfWar fogOfWar;
 
+    [Header("다이얼로그 시스템")]
+    [SerializeField] private DialogueManager dialogueManager;
+
     public event System.Action<GridUnit> OnEnemyDefeated;
 
     private readonly Dictionary<GridUnit, Vector3Int>
     lastSeenPlayerCells =
         new Dictionary<GridUnit, Vector3Int>();
+
+
 
     private bool isBusy;
     private bool isReady;
@@ -70,10 +75,14 @@ public class TurnManager : MonoBehaviour
     stageManager.IsCleared;
 
     public bool CanAcceptInput =>
-        isReady &&
-        !isBusy &&
-        player != null &&
-        player.IsAlive;
+    isReady &&
+    !isBusy &&
+    player != null &&
+    player.IsAlive &&
+    (
+        dialogueManager == null ||
+        !dialogueManager.BlocksGameplay
+    );
 
     private static readonly Vector3Int[] Directions =
     {
@@ -194,6 +203,34 @@ public class TurnManager : MonoBehaviour
                 enemies
             );
         }
+
+        // 스테이지 시작 대화
+        if (stageManager != null &&
+            stageManager.IntroDialogue != null)
+        {
+            if (dialogueManager == null)
+            {
+                Debug.LogError(
+                    "DialogueManager가 연결되지 않았습니다."
+                );
+
+                return;
+            }
+
+            bool started = dialogueManager.Play(
+                stageManager.IntroDialogue
+            );
+
+            if (!started)
+            {
+                Debug.LogError(
+                    "스테이지 시작 대화를 재생할 수 없습니다."
+                );
+
+                return;
+            }
+        }
+
 
         isReady = true;
 

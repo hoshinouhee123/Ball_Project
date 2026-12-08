@@ -15,6 +15,7 @@ MonoBehaviour:
   items:
   - {fileID: 11400000, guid: 20061f00db0e2cd468e075cbb2935b5c, type: 2}
   - {fileID: 11400000, guid: 1a99be5aa8239e043aadf94515cc2f20, type: 2}
+  - {fileID: 11400000, guid: cb3bdc5e319b64747be9268cdf69171f, type: 2}
   objectives:
   - {fileID: 11400000, guid: 968710b886b42134d9074cad3b6dc27d, type: 2}
   - {fileID: 11400000, guid: f1dfc0d078b260041bd18e32d1124da4, type: 2}

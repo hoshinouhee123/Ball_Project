@@ -33,6 +33,20 @@ public class StageManager : MonoBehaviour
 
     [SerializeField] private TMP_Text resultText;
 
+    [Header("스테이지 데이터")]
+    [SerializeField] private StageData stageData;
+
+    [TextArea(3, 8)]
+    [SerializeField] private string missionDescription;
+
+    [SerializeField, Min(0)]
+    private int requiredEnemyKills;
+
+    public DialogueData IntroDialogue =>
+        stageData != null
+            ? stageData.introDialogue
+            : null;
+
     private TurnManager turnManager;
     private GridUnit player;
     private Inventory inventory;
@@ -63,6 +77,8 @@ public class StageManager : MonoBehaviour
         Tilemap floor
     )
     {
+        ApplyStageData();
+
         turnManager = manager;
         player = playerUnit;
         inventory = playerInventory;
@@ -104,6 +120,15 @@ public class StageManager : MonoBehaviour
 
         totalEnemies = turnManager.RemainingEnemies;
 
+        if (!requireAllEnemies &&
+    requiredEnemyKills > totalEnemies)
+        {
+            Debug.LogWarning(
+                "임무에 필요한 적 처치 수가 " +
+                "현재 스테이지의 적 수보다 많습니다."
+            );
+        }
+
         initialized = true;
 
         inventory.OnChanged += RefreshObjective;
@@ -131,8 +156,18 @@ public class StageManager : MonoBehaviour
 
     private bool EnemyConditionMet()
     {
-        return !requireAllEnemies ||
-               turnManager.RemainingEnemies == 0;
+        // 모든 적 처치가 조건인 경우
+        if (requireAllEnemies)
+        {
+            return turnManager.RemainingEnemies == 0;
+        }
+
+        // 일정 수 이상의 적 처치가 조건인 경우
+        int defeated =
+            totalEnemies -
+            turnManager.RemainingEnemies;
+
+        return defeated >= requiredEnemyKills;
     }
 
     private bool ItemConditionMet()
@@ -189,42 +224,75 @@ public class StageManager : MonoBehaviour
         if (!initialized || IsCleared)
             return;
 
-        string objective = $"MISSION : {stageName}\n";
+        string objective =
+            $"<b>{stageName}</b>\n\n";
 
-        if (requireAllEnemies)
+        // 스테이지 미션 설명
+        if (!string.IsNullOrWhiteSpace(
+            missionDescription))
         {
-            int defeated =
-                totalEnemies -
-                turnManager.RemainingEnemies;
-
-            objective +=
-                $"적 처치 : {defeated}/{totalEnemies}\n";
+            objective += missionDescription + "\n\n";
         }
 
+        int defeated =
+            totalEnemies -
+            turnManager.RemainingEnemies;
+
+        // 적 처치 조건
+        if (requireAllEnemies ||
+            requiredEnemyKills > 0)
+        {
+            int targetKills = requireAllEnemies
+                ? totalEnemies
+                : requiredEnemyKills;
+
+            bool completed = EnemyConditionMet();
+
+            string mark = completed ? "" : "";
+
+            objective +=
+                $"{mark} 적 처치 : " +
+                $"{Mathf.Min(defeated, targetKills)}" +
+                $"/{targetKills}\n";
+        }
+
+        // 아이템 조건
         if (requiredItem != null)
         {
             int count = inventory.GetItemCount(
                 requiredItem
             );
 
+            string mark = ItemConditionMet()
+                ? ""
+                : "";
+
             objective +=
-                $"{requiredItem.itemName} : " +
-                $"{count}/{requiredAmount}\n";
+                $"{mark} {requiredItem.itemName} : " +
+                $"{Mathf.Min(count, requiredAmount)}" +
+                $"/{requiredAmount}\n";
         }
 
+        // 퀘스트 조건
         if (requiredQuest != null)
         {
+            string mark = QuestConditionMet()
+                ? ""
+                : "";
+
             string state = QuestConditionMet()
                 ? "완료"
                 : "미완료";
 
             objective +=
-                $"{requiredQuest.objectiveName} : {state}\n";
+                $"{mark} {requiredQuest.objectiveName} : " +
+                $"{state}\n";
         }
 
+        // 탈출구 안내
         objective += CanClear()
-            ? "탈출구로 이동하세요."
-            : "탈출 조건을 충족하세요.";
+            ? "\n<color=#C8C8C8>목표 지점으로 이동하세요.</color>"
+            : "\n목표 조건을 충족하세요.";
 
         if (objectiveText != null)
         {
@@ -240,11 +308,12 @@ public class StageManager : MonoBehaviour
             else if (!CanClear())
             {
                 exitHintText.text =
-                    "아직 탈출 조건을 충족하지 못했습니다.";
+                    "아직 조건을 충족하지 못했습니다.";
             }
             else
             {
-                exitHintText.text = "탈출 준비 완료";
+                exitHintText.text =
+                    "조건 완료";
             }
         }
     }
@@ -290,5 +359,36 @@ public class StageManager : MonoBehaviour
         }
 
         Debug.Log("STAGE CLEAR");
+    }
+
+    private void ApplyStageData()
+    {
+        // 데이터가 없다면 기존 Inspector 설정 유지
+        if (stageData == null)
+            return;
+
+        stageName = stageData.stageName;
+
+        missionDescription =
+            stageData.missionDescription;
+
+        requireAllEnemies =
+            stageData.requireAllEnemies;
+
+        requiredEnemyKills = Mathf.Max(
+            0,
+            stageData.requiredEnemyKills
+        );
+
+        requiredItem =
+            stageData.requiredItem;
+
+        requiredAmount = Mathf.Max(
+            1,
+            stageData.requiredAmount
+        );
+
+        requiredQuest =
+            stageData.requiredQuest;
     }
 }
