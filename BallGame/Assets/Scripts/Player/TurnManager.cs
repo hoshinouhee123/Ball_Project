@@ -26,10 +26,31 @@ public class TurnManager : MonoBehaviour
 
     [SerializeField] private WorldItem worldItemPrefab;
 
+    [Header("스테이지 시스템")]
+    [SerializeField] private StageManager stageManager;
+
     public event System.Action<GridUnit> OnEnemyDefeated;
 
     private bool isBusy;
     private bool isReady;
+
+    public int RemainingEnemies
+    {
+        get
+        {
+            int count = 0;
+
+            foreach (GridUnit enemy in enemies)
+            {
+                if (enemy != null && enemy.IsAlive)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+    }
 
     public int TurnCount { get; private set; }
 
@@ -115,6 +136,16 @@ public class TurnManager : MonoBehaviour
         }
 
         isReady = true;
+
+        if (stageManager != null)
+        {
+            stageManager.Initialize(
+                this,
+                player,
+                inventory,
+                floorTilemap
+            );
+        }
 
         RefreshUI();
     }
@@ -211,6 +242,18 @@ public class TurnManager : MonoBehaviour
         if (!player.IsAlive)
         {
             GameOver();
+
+            yield break;
+        }
+
+        if (stageManager != null &&
+            stageManager.TryClear())
+        {
+            isReady = false;
+            isBusy = false;
+
+            RefreshUI();
+
             yield break;
         }
 
