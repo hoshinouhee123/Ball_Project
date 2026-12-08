@@ -182,4 +182,73 @@ public class Inventory : MonoBehaviour
 
         return count;
     }
+
+    public InventorySlot[] CaptureSlots()
+    {
+        InventorySlot[] copiedSlots =
+            new InventorySlot[Capacity];
+
+        for (int i = 0; i < Capacity; i++)
+        {
+            InventorySlot slot = slots[i];
+
+            copiedSlots[i] = new InventorySlot
+            {
+                item = slot.item,
+                amount = slot.amount
+            };
+        }
+
+        return copiedSlots;
+    }
+
+    public bool RestoreSlots(InventorySlot[] savedSlots)
+    {
+        if (savedSlots == null)
+            return true;
+
+        for (int i = 0; i < savedSlots.Length; i++)
+        {
+            InventorySlot saved = savedSlots[i];
+
+            if (saved == null || saved.IsEmpty)
+                continue;
+
+            if (i >= Capacity ||
+                saved.amount > Mathf.Max(1, saved.item.maxStack))
+            {
+                Debug.LogError(
+                    "저장된 아이템을 복원할 공간이 부족하거나 " +
+                    "중첩 제한이 변경되었습니다."
+                );
+
+                return false;
+            }
+        }
+
+        for (int i = 0; i < Capacity; i++)
+        {
+            slots[i].Clear();
+        }
+
+        int length = Mathf.Min(
+            savedSlots.Length,
+            Capacity
+        );
+
+        for (int i = 0; i < length; i++)
+        {
+            InventorySlot saved = savedSlots[i];
+
+            if (saved == null || saved.IsEmpty)
+                continue;
+
+            slots[i].item = saved.item;
+            slots[i].amount = saved.amount;
+        }
+
+        OnChanged?.Invoke();
+
+        return true;
+    }
 }

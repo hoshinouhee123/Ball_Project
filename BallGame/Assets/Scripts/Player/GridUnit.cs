@@ -204,4 +204,13 @@ public class GridUnit : MonoBehaviour
 
         transform.position = targetPosition;
     }
+
+    public void RestoreHP(int savedHP)
+    {
+        CurrentHP = Mathf.Clamp(
+            savedHP,
+            1,
+            maxHP
+        );
+    }
 }

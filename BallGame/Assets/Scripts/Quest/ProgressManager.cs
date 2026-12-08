@@ -44,6 +44,10 @@ public class ProgressManager : MonoBehaviour
 
     public event Action<ObjectiveData> OnAchievementUnlocked;
 
+    public bool ObtainedFirstItem => obtainedFirstItem;
+
+    
+
     private void Awake()
     {
         LoadAchievements();
@@ -247,10 +251,8 @@ public class ProgressManager : MonoBehaviour
             return false;
         }
 
-        // 보상 중복 수령 방지
         claimedQuests.Add(data);
 
-        // 보상 지급
         if (data.rewardItem != null)
         {
             inventory.AddItem(
@@ -325,5 +327,64 @@ public class ProgressManager : MonoBehaviour
                 unlockedAchievements.Add(data);
             }
         }
+    }
+
+    public ObjectiveData[] CaptureClaimedQuests()
+    {
+        ObjectiveData[] result =
+            new ObjectiveData[claimedQuests.Count];
+
+        claimedQuests.CopyTo(result);
+
+        return result;
+    }
+
+    public ObjectiveData[] CaptureAchievements()
+    {
+        ObjectiveData[] result =
+            new ObjectiveData[unlockedAchievements.Count];
+
+        unlockedAchievements.CopyTo(result);
+
+        return result;
+    }
+
+    public void RestoreProgress(
+        int savedKills,
+        bool savedFirstItem,
+        ObjectiveData[] savedQuests,
+        ObjectiveData[] savedAchievements
+    )
+    {
+        killCount = Mathf.Max(0, savedKills);
+
+        obtainedFirstItem = savedFirstItem;
+
+        claimedQuests.Clear();
+
+        if (savedQuests != null)
+        {
+            foreach (ObjectiveData quest in savedQuests)
+            {
+                if (quest != null)
+                {
+                    claimedQuests.Add(quest);
+                }
+            }
+        }
+
+        if (savedAchievements != null)
+        {
+            foreach (ObjectiveData achievement
+                     in savedAchievements)
+            {
+                if (achievement != null)
+                {
+                    unlockedAchievements.Add(achievement);
+                }
+            }
+        }
+
+        RefreshProgress();
     }
 }

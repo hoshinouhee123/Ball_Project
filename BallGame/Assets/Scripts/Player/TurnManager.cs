@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using TMPro;
@@ -28,6 +29,9 @@ public class TurnManager : MonoBehaviour
 
     [Header("스테이지 시스템")]
     [SerializeField] private StageManager stageManager;
+
+    [Header("데이터 저장 시스템")]
+    [SerializeField] private ProgressManager progressManager;
 
     public event System.Action<GridUnit> OnEnemyDefeated;
 
@@ -135,7 +139,30 @@ public class TurnManager : MonoBehaviour
             }
         }
 
-        isReady = true;
+        if (progressManager == null)
+        {
+            Debug.LogError(
+                "ProgressManager가 연결되지 않았습니다."
+            );
+
+            return;
+        }
+
+        string currentScene =
+            SceneManager.GetActiveScene().name;
+
+        bool restored = RunData.Restore(
+            currentScene,
+            player,
+            inventory,
+            progressManager
+        );
+
+        if (!restored)
+        {
+            isReady = false;
+            return;
+        }
 
         if (stageManager != null)
         {
@@ -146,6 +173,8 @@ public class TurnManager : MonoBehaviour
                 floorTilemap
             );
         }
+
+        isReady = true;
 
         RefreshUI();
     }
@@ -585,5 +614,31 @@ public class TurnManager : MonoBehaviour
         {
             gameOverPanel.SetActive(true);
         }
+    }
+
+    public bool SaveForNextStage(string nextScene)
+    {
+        if (stageManager == null ||
+            !stageManager.IsCleared)
+        {
+            return false;
+        }
+
+        if (player == null ||
+            !player.IsAlive ||
+            inventory == null ||
+            progressManager == null)
+        {
+            return false;
+        }
+
+        RunData.Save(
+            nextScene,
+            player,
+            inventory,
+            progressManager
+        );
+
+        return true;
     }
 }

@@ -1774,6 +1774,7 @@ MonoBehaviour:
   mainMenuScene: MainMenuScene
   firstStageScene: Stage01
   nextStageScene: Stage02
+  turnManager: {fileID: 1012305136}
 --- !u!4 &434412147
 Transform:
   m_ObjectHideFlags: 0
@@ -2245,7 +2246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59b72453f8d79164d88adf7db1beedec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
-  stageName: "\uD3D0\uC1C4\uB41C \uC2DC\uC124"
+  stageName: "1\uCE35"
   exitPoint: {fileID: 1732182604}
   requireAllEnemies: 1
   requiredItem: {fileID: 11400000, guid: 20061f00db0e2cd468e075cbb2935b5c, type: 2}
@@ -3472,6 +3473,7 @@ MonoBehaviour:
   inventory: {fileID: 2062439989}
   worldItemPrefab: {fileID: 8397255232940829334, guid: e53da855a858d5d4881d9c505ca63b33, type: 3}
   stageManager: {fileID: 551022603}
+  progressManager: {fileID: 714371471}
 --- !u!1 &1068089162
 GameObject:
   m_ObjectHideFlags: 0
