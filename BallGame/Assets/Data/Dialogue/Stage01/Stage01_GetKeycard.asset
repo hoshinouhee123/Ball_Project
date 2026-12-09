@@ -10,13 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7513bb13c28ab04419586560d7506231, type: 3}
-  m_Name: Stage01_Intro
+  m_Name: Stage01_GetKeycard
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speakerName: ' '
+  - speakerName: 
     portrait: {fileID: 0}
-    dialogue: "(\uD5C8\uB984\uD55C \uD3D0\uD5C8 \uC5B4\uB518\uAC00\uC5D0 \uC704\uCE58\uD55C
-      \uAC74\uBB3C \uC548.)"
+    typingSound: {fileID: 0}
+    dialogue: "(\uC5F4\uC1E0\uB97C \uBC1C\uACAC\uD588\uB2E4.)"
   - speakerName: "\uD654\uC5F0"
     portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
-    dialogue: "\u314E\u314E\u314E\u314E\u314E\u314E\u314E\u314E\u314E\u314E"
+    typingSound: {fileID: 0}
+    dialogue: "\uC5F4\uC1E0?\n\uC5B4\uB514\uC5D0 \uC4F0\uB294\uAC74\uC9C4 \uBAA8\uB974\uACA0\uC9C0\uB9CC,
+      \uC77C\uB2E8 \uC8FC\uBA38\uB2C8\uC5D0 \uB123\uC5B4\uBCFC\uAE4C."
+  - speakerName: 
+    portrait: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "(\uC9C0\uD558 1\uCE35 \uC5F4\uC1E0\uB97C \uC778\uBCA4\uD1A0\uB9AC\uC5D0
+      \uB123\uC5C8\uB2E4.)"

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7513bb13c28ab04419586560d7506231, type: 3}
+  m_Name: Stage01_Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speakerName: ' '
+    portrait: {fileID: 0}
+    dialogue: "(\uD5C8\uB984\uD55C \uD3D0\uD5C8 \uC5B4\uB518\uAC00\uC5D0 \uC704\uCE58\uD55C
+      \uAC74\uBB3C \uC548.)"
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uC544- \uC544- \uC798\uB4E4\uB824? \uC798\uB4E4\uB9AC\uB0D0\uACE0."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    dialogue: "\uC798\uB4E4\uB9AC\uB2C8 \uADF8\uB807\uAC8C \uBC18\uBCF5\uD574\uC11C
+      \uB9D0\uD560 \uD544\uC694 \uC5C6\uB2E4."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uADF8\uB807\uB2E4\uBA74 \uB2E4\uD589\uC774\uB124.\n\uC548\uADF8\uB798\uB3C4
+      \uBAA9\uD45C \uAD6C\uC5ED\uC5D0 \uC7A0\uC785 \uC131\uACF5\uD588\uB2E4\uACE0
+      \uB9D0\uD560 \uCC38\uC774\uC600\uAC70\uB4E0."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    dialogue: "\uBC29\uC2EC\uD558\uC9C0 \uB9C8\uB77C, \uD654\uC5F0.\n\uC774\uBC88
+      \uD0C0\uAC9F\uC740 \uC774\uC804\uACFC \uB2E4\uB974\uB2E4\uACE0 \uC598\uAE30\uD588\uC744\uD150\uB370."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uC608 \uC608~ \uD37D\uC774\uB098 \uB2E4\uB974\uACA0\uC5B4\uC694.\n\uADF8\uB798\uC11C,
+      \uC774 \uB140\uC11D\uB4E4 \uC774\uB984\uC774 \uB358\uD038 \uB3C4\uB108\uCE20\uB7AC\uB358\uAC00?"
+  - speakerName: ???
+    portrait: {fileID: 0}
+    dialogue: "...\uB358\uC804\uB098\uC774\uCE20\uB2E4.\n\uC774\uBC88 \uBAA9\uD45C\uB294
+      \uC9C0\uD558 \uAD6C\uC5ED\uC73C\uB85C \uC7A0\uC785\uD574 \uB140\uC11D\uB4E4\uC758
+      \uBCF4\uC2A4\uB97C... "
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uCC98\uB9AC\uD558\uBA74 \uB41C\uB2E4\uB294\uAC70\uC9C0?\n\uAC04\uB2E8\uD558\uB124.\n\uB098\uAC19\uC740
+      \uD2B9 \uC218 \uC694 \uC6D0\uD55C\uD14C\uB294 \uC544\uC8FC \uC26C\uC6B4 \uD018\uC2A4\uD2B8\uACA0\uC5B4."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    dialogue: "...\uAC74\uD22C\uB97C \uBE4C\uC9C0."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    dialogue: "(\uB69D-)"
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uBB50\uC57C, \uC5EC\uBCF4\uC138\uC694?\n...\uD5C8, \uB04A\uC5B4\uBC84\uB838\uB124."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uBB50, \uB410\uC5B4. \n\uC774\uB7F0 \uC784\uBB34 \uB530\uC704, \uB098
+      \uD63C\uC790\uC11C\uB3C4 \uCDA9\uBD84\uD558\uB2C8\uAE4C."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    dialogue: "\uC624\uB298\uB3C4 \uBE60\uB974\uAC8C \uB05D\uB0B4\uBCF4\uC790\uACE0."
+  - speakerName: 
+    portrait: {fileID: 0}
+    dialogue: "(\uBAA9\uD45C \uAD6C\uC5ED\uC73C\uB85C \uD5A5\uD574\uBCF4\uC790.)"

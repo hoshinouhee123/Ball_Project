@@ -330,11 +330,28 @@ public class TurnManager : MonoBehaviour
     {
         RefreshUI();
 
+        // 플레이어 행동 이후 시야 갱신
         if (fogOfWar != null)
         {
             fogOfWar.RefreshVision();
         }
 
+        // 아이템 획득 대화 처리
+        if (stageManager != null)
+        {
+            while (
+                stageManager.TryDequeueItemDialogue(
+                    out DialogueData itemDialogue
+                )
+            )
+            {
+                yield return PlayDialogueAndWait(
+                    itemDialogue
+                );
+            }
+        }
+
+        // 모든 적 행동
         foreach (GridUnit enemy in enemies)
         {
             if (!player.IsAlive)
@@ -353,6 +370,7 @@ public class TurnManager : MonoBehaviour
             RefreshUI();
         }
 
+        // 플레이어 사망 판정
         if (!player.IsAlive)
         {
             GameOver();
@@ -360,17 +378,29 @@ public class TurnManager : MonoBehaviour
             yield break;
         }
 
+        // 스테이지 클리어 판정
         if (stageManager != null &&
             stageManager.TryClear())
         {
+            // 조작 제한 유지
             isReady = false;
-            isBusy = false;
 
             RefreshUI();
+
+            // 스테이지 종료 대화
+            yield return PlayDialogueAndWait(
+                stageManager.ClearDialogue
+            );
+
+            // 대화 종료 후 결과창 연출 시작
+            stageManager.ShowClearPanel();
+
+            isBusy = false;
 
             yield break;
         }
 
+        // 일반적인 턴 종료
         isBusy = false;
 
         RefreshUI();
@@ -434,7 +464,8 @@ public class TurnManager : MonoBehaviour
         WorldItem.CollectAt(
             floorTilemap,
             player.CurrentCell,
-            inventory
+            inventory,
+            HandleItemCollected
         );
     }
 
@@ -771,5 +802,58 @@ public class TurnManager : MonoBehaviour
             inventory,
             progressManager
         );
+    }
+
+    private void HandleItemCollected(
+    ItemData item,
+    int amount
+)
+    {
+        if (stageManager == null)
+            return;
+
+        stageManager.QueueItemDialogue(
+            item,
+            amount
+        );
+    }
+
+    private IEnumerator PlayDialogueAndWait(
+    DialogueData data
+)
+    {
+        if (data == null)
+            yield break;
+
+        if (dialogueManager == null)
+        {
+            Debug.LogWarning(
+                "DialogueManager가 연결되지 않았습니다."
+            );
+
+            yield break;
+        }
+
+        // 다른 대화가 진행 중이라면 종료까지 대기
+        while (dialogueManager.BlocksGameplay)
+        {
+            yield return null;
+        }
+
+        // 새 대화 시작
+        if (!dialogueManager.Play(data))
+        {
+            Debug.LogWarning(
+                $"대화 재생 실패: {data.name}"
+            );
+
+            yield break;
+        }
+
+        // 모든 대화가 종료될 때까지 대기
+        while (dialogueManager.BlocksGameplay)
+        {
+            yield return null;
+        }
     }
 }

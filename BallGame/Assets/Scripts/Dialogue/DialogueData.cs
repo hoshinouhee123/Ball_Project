@@ -9,9 +9,14 @@ public class DialogueLine
 
     public Sprite portrait;
 
+    [Header("화자별 타이핑 효과음")]
+    public AudioClip typingSound;
+
     [Header("대사")]
     [TextArea(3, 8)]
     public string dialogue;
+
+
 }
 
 [CreateAssetMenu(

@@ -72,15 +72,18 @@ public class WorldItem : MonoBehaviour
         }
     }
 
-    public void Collect(Inventory inventory)
+    public void Collect(
+    Inventory inventory,
+    System.Action<ItemData, int> onCollected = null
+)
     {
         if (itemData == null || amount <= 0)
             return;
 
         int added = inventory.AddItem(
-            itemData,
-            amount
-        );
+    itemData,
+    amount
+);
 
         if (added > 0)
         {
@@ -90,6 +93,8 @@ public class WorldItem : MonoBehaviour
 
             PlayPickupEffect(inventory.transform);
 
+            // æ∆¿Ã≈€ »πµÊ ¥Î»≠ µÓ∑œ
+            onCollected?.Invoke(itemData, added);
         }
 
         amount -= added;
@@ -109,10 +114,11 @@ public class WorldItem : MonoBehaviour
     }
 
     public static void CollectAt(
-        Tilemap floor,
-        Vector3Int cell,
-        Inventory inventory
-    )
+    Tilemap floor,
+    Vector3Int cell,
+    Inventory inventory,
+    System.Action<ItemData, int> onCollected = null
+)
     {
         WorldItem[] items = activeItems.ToArray();
 
@@ -131,10 +137,13 @@ public class WorldItem : MonoBehaviour
 
             itemCell.z = 0;
 
-            if (itemCell == cell)
-            {
-                worldItem.Collect(inventory);
-            }
+            if (itemCell != cell)
+                continue;
+
+            worldItem.Collect(
+                inventory,
+                onCollected
+            );
         }
     }
 

@@ -20,6 +20,12 @@ public class DialogueManager : MonoBehaviour
     [SerializeField, Min(0f)]
     private float typingSpeed = 0.025f;
 
+    [Header("타이핑 효과음")]
+    [SerializeField] private AudioClip defaultTypingSound;
+
+    [SerializeField, Min(0.01f)]
+    private float typingSoundInterval = 0.055f;
+
     private DialogueData currentDialogue;
 
     private int currentIndex;
@@ -166,23 +172,77 @@ public class DialogueManager : MonoBehaviour
 
         isTyping = true;
 
+        AudioClip clip = line.typingSound != null
+    ? line.typingSound
+    : defaultTypingSound;
+
         typingCoroutine = StartCoroutine(
-            TypeDialogue(characterCount)
+            TypeDialogue(characterCount, clip)
         );
     }
 
     // 한 글자씩 출력
-    private IEnumerator TypeDialogue(int characterCount)
+    private IEnumerator TypeDialogue(
+    int characterCount,
+    AudioClip clip
+)
     {
-        for (int i = 1;
-             i <= characterCount;
-             i++)
+        int shown = 0;
+
+        float elapsed = 0f;
+        float interval = Mathf.Max(0.001f, typingSpeed);
+        float lastSoundTime = -100f;
+
+        while (shown < characterCount)
         {
-            yield return new WaitForSecondsRealtime(
-                typingSpeed
+            yield return null;
+
+            elapsed += Time.unscaledDeltaTime;
+
+            // 프레임 속도가 느려져도 타이핑 속도 유지
+            int revealCount = Mathf.FloorToInt(
+                elapsed / interval
             );
 
-            dialogueText.maxVisibleCharacters = i;
+            if (revealCount <= 0)
+                continue;
+
+            elapsed -= revealCount * interval;
+
+            int nextCount = Mathf.Min(
+                shown + revealCount,
+                characterCount
+            );
+
+            bool shouldPlaySound = false;
+
+            // 공백에는 타이핑 효과음을 재생하지 않음
+            for (int i = shown; i < nextCount; i++)
+            {
+                char character =
+                    dialogueText.textInfo
+                    .characterInfo[i].character;
+
+                if (!char.IsWhiteSpace(character))
+                {
+                    shouldPlaySound = true;
+                }
+            }
+
+            shown = nextCount;
+
+            dialogueText.maxVisibleCharacters = shown;
+
+            // 효과음이 지나치게 겹치는 것 방지
+            if (shouldPlaySound &&
+                clip != null &&
+                Time.unscaledTime - lastSoundTime
+                    >= typingSoundInterval)
+            {
+                AudioManager.Instance?.PlaySfx(clip);
+
+                lastSoundTime = Time.unscaledTime;
+            }
         }
 
         typingCoroutine = null;

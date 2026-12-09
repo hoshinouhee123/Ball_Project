@@ -15,6 +15,10 @@ MonoBehaviour:
   stageName: "1\uCE35 \uAD6C\uC5ED"
   missionDescription: "\uC9C0\uD558\uB85C \uD5A5\uD558\uB294 \uAE38\uC744 \uCC3E\uC544\uB77C."
   introDialogue: {fileID: 11400000, guid: b813e235b56aff544ad343cfd848c683, type: 2}
+  itemDialogues:
+  - triggerItem: {fileID: 11400000, guid: cb3bdc5e319b64747be9268cdf69171f, type: 2}
+    dialogue: {fileID: 11400000, guid: 2dabbe4339c8f324481f61841e6a94bd, type: 2}
+  clearDialogue: {fileID: 11400000, guid: eee88df157c8bd7499068be6b9cec3db, type: 2}
   requireAllEnemies: 1
   requiredEnemyKills: 5
   requiredItem: {fileID: 11400000, guid: cb3bdc5e319b64747be9268cdf69171f, type: 2}

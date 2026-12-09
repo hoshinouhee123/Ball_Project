@@ -573,7 +573,7 @@ MonoBehaviour:
   transitionPanel: {fileID: 230740167}
   wipeMask: {fileID: 399781673}
   finalImage: {fileID: 1756519205}
-  duration: 1
+  duration: 0.8
   ease: 19
 --- !u!1 &266319417
 GameObject:
@@ -2417,30 +2417,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1747965677}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1883967528}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 1050636336}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -2515,7 +2491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba3afc1e53bf7144b091e16dffa1c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
-  clickSound: {fileID: 8300000, guid: 5a3186643143ea94aba4cd015953ff38, type: 3}
+  clickSound: {fileID: 8300000, guid: 82fa88bde3c05f14aa8494f40bce5593, type: 3}
 --- !u!1 &1060446629
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using TMPro;
+using System.Collections.Generic;
 
 public class StageManager : MonoBehaviour
 {
@@ -42,6 +43,8 @@ public class StageManager : MonoBehaviour
     [SerializeField, Min(0)]
     private int requiredEnemyKills;
 
+
+
     public DialogueData IntroDialogue =>
         stageData != null
             ? stageData.introDialogue
@@ -56,6 +59,20 @@ public class StageManager : MonoBehaviour
 
     private int totalEnemies;
     private bool initialized;
+
+    // 재생 대기 중인 아이템 획득 대화
+    private readonly Queue<DialogueData> pendingDialogues =
+        new Queue<DialogueData>();
+
+    // 이미 발생한 아이템 대화 기록
+    private readonly HashSet<int> triggeredItemDialogues =
+        new HashSet<int>();
+
+    // 스테이지 종료 대화
+    public DialogueData ClearDialogue =>
+        stageData != null
+            ? stageData.clearDialogue
+            : null;
 
     public bool IsCleared { get; private set; }
 
@@ -77,6 +94,10 @@ public class StageManager : MonoBehaviour
         Tilemap floor
     )
     {
+        pendingDialogues.Clear();
+
+        triggeredItemDialogues.Clear();
+
         ApplyStageData();
 
         turnManager = manager;
@@ -346,17 +367,7 @@ public class StageManager : MonoBehaviour
             objectiveText.text = "MISSION COMPLETE";
         }
 
-        ResultPanelEffect effect =
-    clearPanel.GetComponent<ResultPanelEffect>();
-
-        if (effect != null)
-        {
-            effect.Show();
-        }
-        else
-        {
-            clearPanel.SetActive(true);
-        }
+        
 
         Debug.Log("STAGE CLEAR");
     }
@@ -390,5 +401,79 @@ public class StageManager : MonoBehaviour
 
         requiredQuest =
             stageData.requiredQuest;
+    }
+
+    public void QueueItemDialogue(
+    ItemData item,
+    int amount
+)
+    {
+        if (stageData == null ||
+            stageData.itemDialogues == null ||
+            item == null ||
+            amount <= 0)
+        {
+            return;
+        }
+
+        for (int i = 0;
+             i < stageData.itemDialogues.Length;
+             i++)
+        {
+            ItemDialogueTrigger trigger =
+                stageData.itemDialogues[i];
+
+            if (trigger == null)
+                continue;
+
+            // 획득한 아이템이 지정 아이템인지 확인
+            if (trigger.triggerItem != item)
+                continue;
+
+            if (trigger.dialogue == null)
+                continue;
+
+            // 이미 재생했거나 등록된 대화인지 확인
+            if (triggeredItemDialogues.Contains(i))
+                continue;
+
+            triggeredItemDialogues.Add(i);
+
+            pendingDialogues.Enqueue(
+                trigger.dialogue
+            );
+        }
+    }
+
+    public bool TryDequeueItemDialogue(
+    out DialogueData dialogue
+)
+    {
+        dialogue = null;
+
+        if (pendingDialogues.Count == 0)
+            return false;
+
+        dialogue = pendingDialogues.Dequeue();
+
+        return true;
+    }
+
+    public void ShowClearPanel()
+    {
+        if (!IsCleared || clearPanel == null)
+            return;
+
+        ResultPanelEffect effect =
+            clearPanel.GetComponent<ResultPanelEffect>();
+
+        if (effect != null)
+        {
+            effect.Show();
+        }
+        else
+        {
+            clearPanel.SetActive(true);
+        }
     }
 }

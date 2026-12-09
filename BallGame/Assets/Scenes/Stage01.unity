@@ -3748,8 +3748,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3945,7 +3945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.49019608}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.88235295}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10280,6 +10280,8 @@ MonoBehaviour:
   dialogueText: {fileID: 749327109}
   continueIndicator: {fileID: 0}
   typingSpeed: 0.05
+  defaultTypingSound: {fileID: 8300000, guid: c92b9b29f4e895643b6a0f878c765c96, type: 3}
+  typingSoundInterval: 0.035
 --- !u!224 &1434790372
 RectTransform:
   m_ObjectHideFlags: 0
