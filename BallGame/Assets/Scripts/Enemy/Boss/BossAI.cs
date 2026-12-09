@@ -135,7 +135,7 @@ public class BossAI : MonoBehaviour
         // 공격 후 경직: 이번 턴에는 행동하지 않음
         if (state == BossState.Recovery)
         {
-            SetStatus("RECOVERY / 경직");
+            SetStatus("");
 
             state = BossState.Normal;
 
@@ -191,7 +191,7 @@ public class BossAI : MonoBehaviour
                 player.CurrentCell
             ) == 1)
         {
-            SetStatus("MELEE ATTACK / 근접 공격");
+            SetStatus("");
 
             int damage = phaseTwo
                 ? phaseTwoMeleeDamage
@@ -208,8 +208,8 @@ public class BossAI : MonoBehaviour
         // 기존 일반 적 AI 재사용
         SetStatus(
             canSeePlayer
-                ? "TARGET DETECTED / 추적"
-                : "SEARCHING / 탐색"
+                ? ""
+                : ""
         );
 
         if (normalTurn != null)
@@ -315,8 +315,8 @@ public class BossAI : MonoBehaviour
 
         SetStatus(
             pattern == AttackPattern.Cross
-                ? "WARNING / ANNIHILATION"
-                : "WARNING / FOCUSED BEAM"
+                ? ""
+                : ""
         );
 
         PlaySound(
@@ -452,8 +452,8 @@ public class BossAI : MonoBehaviour
 
         SetStatus(
             preparedPattern == AttackPattern.Cross
-                ? "ANNIHILATION PROTOCOL"
-                : "FOCUSED BEAM"
+                ? ""
+                : ""
         );
 
         // 예고 타일을 밝은 충격 타일로 변경
@@ -509,7 +509,7 @@ public class BossAI : MonoBehaviour
 
         state = BossState.Recovery;
 
-        SetStatus("SYSTEM OVERHEAT / 과열");
+        SetStatus("");
     }
 
     // 페이즈 2 전환
@@ -520,7 +520,7 @@ public class BossAI : MonoBehaviour
         cooldown = 0;
         preferBeam = true;
 
-        SetStatus("LIMITER RELEASED");
+        SetStatus("");
 
         PlaySound(
             phaseChangeSound,
@@ -529,7 +529,7 @@ public class BossAI : MonoBehaviour
 
         CameraShake.Instance?.Shake(0.35f);
 
-        Debug.Log("ARGUS PHASE 2");
+        Debug.Log("");
 
         yield return new WaitForSeconds(0.4f);
 
@@ -625,7 +625,7 @@ public class BossAI : MonoBehaviour
 
         if (unit != null && !unit.IsAlive)
         {
-            SetStatus("ARGUS / SYSTEM OFFLINE");
+            SetStatus("");
         }
     }
 

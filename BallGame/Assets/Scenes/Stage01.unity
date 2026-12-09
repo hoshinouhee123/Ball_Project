@@ -10485,7 +10485,7 @@ MonoBehaviour:
   typingSpeed: 0.05
   defaultTypingSound: {fileID: 8300000, guid: c92b9b29f4e895643b6a0f878c765c96, type: 3}
   typingSoundInterval: 0.035
-  rightIllustrationImage: {fileID: 0}
+  rightIllustrationImage: {fileID: 1088799672}
 --- !u!224 &1434790372
 RectTransform:
   m_ObjectHideFlags: 0

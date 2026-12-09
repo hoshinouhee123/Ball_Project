@@ -17,4 +17,23 @@ MonoBehaviour:
     portrait: {fileID: 0}
     rightIllustration: {fileID: 0}
     typingSound: {fileID: 0}
-    dialogue: "\uD074\uB9AC\uC5B4."
+    dialogue: "(\uACB0\uAD6D \uCE74\uB4DC\uD0A4\uB97C \uD1B5\uD574 \uC2DC\uC124\uC744
+      \uBE60\uC838\uB098\uC654\uB2E4.)"
+  - speakerName: 
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "(\uADF8 \uD6C4 \uB808\uC624\uB098\uB294 \uC218\uAC10\uB418\uC5C8\uC73C\uBA70,
+      \uB358\uC804\uB098\uC774\uCE20\uB294 \uC790\uC5F0\uC2A4\uB808 \uADA4\uBA78\uB418\uC5C8\uB2E4.) "
+  - speakerName: 
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "(\uD55C\uD3B8 \uD654\uC5F0\uC740 \uC774\uD6C4\uC5D0\uB3C4 \uACC4\uC18D
+      \uB610\uB2E4\uB978 \uC758\uB8B0\uB97C \uCC3E\uC544 \uB098\uC11C\uBA70 \uD65C\uB3D9\uC744
+      \uC774\uC5B4\uB098\uAC14\uB2E4.)"
+  - speakerName: 
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: END.

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70628da0ea1f0c94593c1d674dd9b01e, type: 3}
   m_Name: Stage1Key
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "1\uCE35 \uC5F4\uC1E0"
+  itemName: "\uC9C0\uD558 1\uCE35 \uC5F4\uC1E0"
   description: "\uB2E4\uC74C\uCE35\uC73C\uB85C \uB118\uC5B4\uAC08 \uC218 \uC788\uB294
     \uC5F4\uC1E0\uB2E4."
   icon: {fileID: 5509596093736207458, guid: 24e72e6a2dae85040af27bbbbf134186, type: 3}

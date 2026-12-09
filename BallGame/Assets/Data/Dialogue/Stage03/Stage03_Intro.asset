@@ -23,3 +23,102 @@ MonoBehaviour:
     rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
     typingSound: {fileID: 0}
     dialogue: "\uC5B4\uC11C\uC624\uAC8C. \uB098\uC758 \uC9D1\uBB34\uC2E4\uC5D0."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uBB50\uC57C, \uADF8 \uC0AC\uADF9 \uB9D0\uD22C\uB294?"
+  - speakerName: ???
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
+    typingSound: {fileID: 0}
+    dialogue: "\uBCF8\uB140\uC758 \uB9D0\uD22C\uB294 \uAF64 \uC624\uB798\uC804\uBD80\uD130
+      \uC368\uC624\uB358 \uAC83\uC774\uB124."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uB204\uAC00\uBCF4\uBA74 \uC870\uC120\uC2DC\uB300 \uC0AC\uB78C\uC778\uC904
+      \uC54C\uACA0\uB124..."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uC544\uBB34\uD2BC, \uB108\uAC00 \uC5EC\uAE30 \uB300\uBE75\uB9DE\uC9C0?\n\uB358\uD038\uB3C4\uB108\uCE20\uC758
+      \uBCF4\uC2A4\uB97C \uC7A1\uB294\uAC8C \uC774\uBC88 \uC758\uB8B0 \uBAA9\uD45C\uAC70\uB4E0."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
+    typingSound: {fileID: 0}
+    dialogue: "...\uB358\uC804\uB098\uC774\uCE20\uC77C\uC138.\n\uAF64\uB098 \uC790\uC2E0\uB9CC\uB9CC\uD55C\uB4EF
+      \uBCF4\uC774\uB2E4\uB9CC... \uB358\uC804\uB098\uC774\uCE20\uC758 \uC18C\uAD74\uC5D0
+      \uC9C1\uC811 \uB4E4\uC5B4\uC628 \uC774\uC0C1 \uC21C\uC21C\uD788 \uBE60\uC838\uB098\uAC00\uC9C4
+      \uBABB\uD560\uAC78\uC138."
+  - speakerName: 
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "(\uC5EC\uC131\uC758 \uB9D0\uACFC \uB3D9\uC2DC\uC5D0 \uC154\uD130\uAC00
+      \uB0B4\uB824\uC624\uBA70 \uC774\uACF3\uC73C\uB85C \uB4E4\uC5B4\uC628 \uCD9C\uC785\uAD6C\uAC00
+      \uC804\uBD80 \uBD09\uC1C4\uB418\uC5C8\uB2E4.)"
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uBB50\uC57C, \uC774\uACF3\uC5D0 \uB0A0 \uAC00\uB450\uAE30\uB77C\uB3C4
+      \uD560 \uC148\uC778\uAC70\uC57C?"
+  - speakerName: ???
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
+    typingSound: {fileID: 0}
+    dialogue: "\uADF8\uB807\uB2E4. \uC790\uB124\uC5D0\uAC8C \uC774 \uCE74\uB4DC\uD0A4\uAC00
+      \uC5C6\uB294 \uC774\uC0C1, \uC774\uACF3\uC744 \uB098\uAC00\uB294\uAC74 \uC808\uB300
+      \uBD88\uAC00\uB2A5\uD560\uAC78\uC138."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "(\uC5EC\uC131\uC740 \uC790\uC2E0\uC5D0 \uC190\uC5D0 \uB4E4\uB9B0 \uCE74\uB4DC\uD0A4\uB97C
+      \uBCF4\uC5EC\uC8FC\uBA70 \uB3C4\uBC1C\uD588\uB2E4.)"
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uD638\uC624... \uADF8\uB807\uB2E4\uBA74 \uB108\uB97C \uC801\uB2F9\uD788
+      \uB54C\uB824\uB215\uD600\uC900 \uB2E4\uC74C\uC5D0 \uCE74\uB4DC\uD0A4\uB97C
+      \uBE8F\uC5B4\uAC00\uBA74 \uB418\uB294\uAC70\uC796\uC544?"
+  - speakerName: ???
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
+    typingSound: {fileID: 0}
+    dialogue: "\uBE8F\uC5B4\uAC08 \uC218 \uC788\uB2E4\uBA74 \uB9D0\uC774\uC9C0."
+  - speakerName: 
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "(\uC5EC\uC131\uC740 \uCE74\uB4DC\uD0A4\uB97C \uB4E0\uCC44 \uC5B4\uAE68\uB97C
+      \uC73C\uC4F1\uC774\uBA70, \uB9C8\uCE58 \uAC00\uC838\uAC08 \uC218 \uC788\uC73C\uBA74
+      \uAC00\uC838\uAC00\uBCF4\uB77C\uB294\uB4EF\uC774 \uB3C4\uBC1C\uD558\uB294\uB4EF
+      \uD588\uB2E4.)"
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uC57C, \uB108. \uC774\uB984\uC774 \uBB50\uC57C."
+  - speakerName: "\uB808\uC624\uB098"
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
+    typingSound: {fileID: 0}
+    dialogue: "\uC774\uB984 \uB9D0\uC778\uAC00? \uB808\uC624\uB098\uC77C\uC138. \uD5C8\uB098,
+      \uADF8\uAC83\uC740 \uAC11\uC790\uAE30 \uC65C..."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uADF8\uB798, \uB808\uBAAC.\n\uB108\uB97C \uC801\uB2F9\uD788 \uC190\uBD10\uC8FC\uACE0
+      \uBE60\uB974\uAC8C \uC758\uB8B0\uB97C \uB05D\uB0B4\uC904\uAC8C."
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uAC04\uB2E4!"
