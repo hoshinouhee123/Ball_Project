@@ -122,7 +122,10 @@ public class GridUnit : MonoBehaviour
         CurrentCell = targetCell;
     }
 
-    public IEnumerator Attack(GridUnit target)
+    public IEnumerator Attack(
+    GridUnit target,
+    int damageOverride = -1
+)
     {
         if (!IsAlive ||
             target == null ||
@@ -179,7 +182,11 @@ public class GridUnit : MonoBehaviour
         // 실제 피해 적용
         if (target.IsAlive)
         {
-            target.TakeDamage(attackPower);
+            int damage = damageOverride >= 0
+    ? damageOverride
+    : attackPower;
+
+            target.TakeDamage(damage);
         }
 
         // 충격을 느낄 수 있도록 짧게 정지

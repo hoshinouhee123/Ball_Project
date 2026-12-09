@@ -9,6 +9,9 @@ public class DialogueLine
 
     public Sprite portrait;
 
+    [Header("오른쪽 스탠딩 일러스트")]
+    public Sprite rightIllustration;
+
     [Header("화자별 타이핑 효과음")]
     public AudioClip typingSound;
 

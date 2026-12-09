@@ -26,6 +26,9 @@ public class DialogueManager : MonoBehaviour
     [SerializeField, Min(0.01f)]
     private float typingSoundInterval = 0.055f;
 
+    [Header("스탠딩 일러스트")]
+    [SerializeField] private Image rightIllustrationImage;
+
     private DialogueData currentDialogue;
 
     private int currentIndex;
@@ -45,6 +48,11 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+        if (rightIllustrationImage != null)
+        {
+            rightIllustrationImage.gameObject.SetActive(false);
+        }
+
         if (dialoguePanel != null)
         {
             dialoguePanel.SetActive(false);
@@ -139,13 +147,26 @@ public class DialogueManager : MonoBehaviour
         speakerNameText.text =
             line.speakerName;
 
-        // 캐릭터 초상화 변경
+        // 일반 초상화 표시
         if (portraitImage != null)
         {
             portraitImage.sprite = line.portrait;
+            portraitImage.enabled = line.portrait != null;
 
-            portraitImage.enabled =
-                line.portrait != null;
+            portraitImage.gameObject.SetActive(
+                line.portrait != null
+            );
+        }
+
+        // 오른쪽 보스 일러스트 표시
+        if (rightIllustrationImage != null)
+        {
+            rightIllustrationImage.sprite = line.rightIllustration;
+            rightIllustrationImage.enabled = line.rightIllustration != null;
+
+            rightIllustrationImage.gameObject.SetActive(
+                line.rightIllustration != null
+            );
         }
 
         // 대사 초기화

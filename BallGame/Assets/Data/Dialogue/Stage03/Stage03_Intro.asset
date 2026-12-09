@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7513bb13c28ab04419586560d7506231, type: 3}
+  m_Name: Stage03_Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speakerName: "\uD654\uC5F0"
+    portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
+    typingSound: {fileID: 0}
+    dialogue: "\uC5EC\uAE30\uC988\uC74C\uC778\uAC83 \uAC19\uC740\uB370..."
+  - speakerName: ???
+    portrait: {fileID: 0}
+    rightIllustration: {fileID: 21300000, guid: 77a26bf9f3c4b1f43bfe5c515efe7e10, type: 3}
+    typingSound: {fileID: 0}
+    dialogue: "\uC5B4\uC11C\uC624\uAC8C. \uB098\uC758 \uC9D1\uBB34\uC2E4\uC5D0."

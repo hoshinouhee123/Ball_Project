@@ -570,7 +570,7 @@ public class TurnManager : MonoBehaviour
         return true;
     }
 
-    private IEnumerator EnemyTurn(GridUnit enemy)
+    private IEnumerator NormalEnemyTurn(GridUnit enemy)
     {
         Vector3Int enemyCell =
             enemy.CurrentCell;
@@ -854,6 +854,48 @@ public class TurnManager : MonoBehaviour
         while (dialogueManager.BlocksGameplay)
         {
             yield return null;
+        }
+    }
+
+    private IEnumerator EnemyTurn(GridUnit enemy)
+    {
+        if (enemy == null ||
+            !enemy.IsAlive ||
+            !player.IsAlive)
+        {
+            yield break;
+        }
+
+        // 보스 AI 컴포넌트 확인
+        BossAI boss = enemy.GetComponent<BossAI>();
+
+        if (boss != null && boss.isActiveAndEnabled)
+        {
+            // 기존 마지막 목격 위치 시스템 유지
+            if (GridSight.CanSee(
+                enemy.CurrentCell,
+                player.CurrentCell,
+                enemy.DetectionRange,
+                floorTilemap,
+                wallTilemap))
+            {
+                lastSeenPlayerCells[enemy] =
+                    player.CurrentCell;
+            }
+
+            // 보스 전용 행동 실행
+            yield return boss.TakeTurn(
+                this,
+                player,
+                floorTilemap,
+                wallTilemap,
+                () => NormalEnemyTurn(enemy)
+            );
+        }
+        else
+        {
+            // 일반 적 행동 실행
+            yield return NormalEnemyTurn(enemy);
         }
     }
 }
