@@ -15,7 +15,7 @@ MonoBehaviour:
   objectiveID: Enemy_Five_Kill
   objectiveName: "\uD39C\uD0C0\uD0AC"
   description: "\uC801\uC744 \uB2E4\uC12F\uBA85 \uC8FD\uC600\uB2E4."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f09607c0e9b62e04187f7e387d01725e, type: 3}
   objectiveType: 0
   targetAmount: 5
   targetItem: {fileID: 0}

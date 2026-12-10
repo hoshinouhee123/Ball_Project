@@ -15,15 +15,18 @@ MonoBehaviour:
   lines:
   - speakerName: 
     portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
     typingSound: {fileID: 0}
-    dialogue: "(\uC5F4\uC1E0\uB97C \uBC1C\uACAC\uD588\uB2E4.)"
+    dialogue: "(\uCE74\uB4DC\uD0A4\uB97C \uBC1C\uACAC\uD588\uB2E4.)"
   - speakerName: "\uD654\uC5F0"
     portrait: {fileID: -2035934332932168536, guid: d38e6f9b058b41e46a9549b3c9f40ce8, type: 3}
+    rightIllustration: {fileID: 0}
     typingSound: {fileID: 0}
-    dialogue: "\uC5F4\uC1E0?\n\uC5B4\uB514\uC5D0 \uC4F0\uB294\uAC74\uC9C4 \uBAA8\uB974\uACA0\uC9C0\uB9CC,
+    dialogue: "\uCE74\uB4DC\uD0A4?\n\uC5B4\uB514\uC5D0 \uC4F0\uB294\uAC74\uC9C4 \uBAA8\uB974\uACA0\uC9C0\uB9CC,
       \uC77C\uB2E8 \uC8FC\uBA38\uB2C8\uC5D0 \uB123\uC5B4\uBCFC\uAE4C."
   - speakerName: 
     portrait: {fileID: 0}
+    rightIllustration: {fileID: 0}
     typingSound: {fileID: 0}
-    dialogue: "(\uC9C0\uD558 1\uCE35 \uC5F4\uC1E0\uB97C \uC778\uBCA4\uD1A0\uB9AC\uC5D0
+    dialogue: "(\uC9C0\uD558 1\uCE35 \uCE74\uB4DC\uD0A4\uB97C \uC778\uBCA4\uD1A0\uB9AC\uC5D0
       \uB123\uC5C8\uB2E4.)"

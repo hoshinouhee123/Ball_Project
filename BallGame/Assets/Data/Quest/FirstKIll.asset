@@ -15,7 +15,7 @@ MonoBehaviour:
   objectiveID: First_Kill
   objectiveName: "\uD37C\uC2A4\uD2B8 \uD0AC"
   description: "\uCC98\uC74C\uC73C\uB85C \uC801\uC744 \uC8FD\uC774\uB2E4."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f09607c0e9b62e04187f7e387d01725e, type: 3}
   objectiveType: 0
   targetAmount: 1
   targetItem: {fileID: 0}
